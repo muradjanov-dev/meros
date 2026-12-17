@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meros taqsimoti</title>
+<meta name="claude:search" content="Islomiy meros (faroiz) kalkulyatori oʻzbek tilida: marhumning mol-mulki, qarz, vasiyat va merosxoʻrlarini kiritib, har kimning ulushini kasr, foiz va summada koʻrasiz. Toʻrt mazhab (Hanafiy, Shofiʼiy, Molikiy, Hanbaliy) tanlanadi va solishtiriladi; homila, bedarak yoʻqolgan, xunso, zavil-arhom, munosaxa va birga halok boʻlganlar hisoblanadi. Har bir ulush Qurʼon, hadis va ijmoʻ dalili bilan; koʻk-feruza Samarqand naqshlari uslubida.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1330);--ink:light-dark(#0f1a3d,#e9eefc);--mut:light-dark(#4c5a80,#a8b4d6);--lap:#1d3a9e;--lap2:light-dark(#1d3a9e,#0f1f5c);--tq:#12a5a5;--tqs:light-dark(#e3f6f6,#10324a);--sf:#f0b429;--card:light-dark(#f4f7ff,#121d45);--line:light-dark(#d9e0f2,#243263);--red:light-dark(#b4232a,#ff8a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+#out h3{margin-top:24px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--lap);color:#fff;position:relative;overflow:hidden}
+header .pat{position:absolute;inset:0;opacity:.22;pointer-events:none}
+header .in{position:relative}
+header p{max-width:62ch;font-size:17px;color:#dfe6ff;margin:0}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:22px}
+nav a{color:#fff;text-decoration:none;border-bottom:2px solid var(--tq);padding:6px 0;font-weight:600}
+.ar{font-family:Amiri,serif;direction:rtl;font-size:22px;line-height:1.8}
+header .ar{color:#fff;font-size:26px;margin:0 0 6px;text-align:left}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:14px;padding:clamp(16px,2.2vw,24px)}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-family:Manrope,sans-serif;font-weight:800;font-size:17px;margin-bottom:8px;padding:0}
+label{font-size:15px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;background:var(--bg)}
+.seg input{accent-color:var(--lap)}
+.seg4{flex-wrap:wrap}.seg4 label{flex:1 1 40%}
+select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px;width:100%}
+#mun-box[hidden],#usd-box[hidden],label[hidden]{display:none}
+td.cur,th.cur{background:var(--tqs);font-weight:600}
+.seg label:has(input:checked){border-color:var(--lap);background:light-dark(#e8edff,#1b2b6b)}
+.money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.money label{display:flex;flex-direction:column;gap:4px;color:var(--mut)}
+input[type=number],input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.hr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.hr:last-child{border-bottom:0}
+.hr span{flex:1}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:40px;height:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.step input{width:56px;text-align:center;padding:8px 4px}
+.hr.on span{font-weight:600}
+details.grp{margin:0 0 14px}
+details.grp>summary{cursor:pointer;font-family:Manrope,sans-serif;font-weight:800;font-size:17px;min-height:40px;display:flex;align-items:center}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--lap)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--lap);background:transparent;color:light-dark(var(--lap),#c9d4ff);cursor:pointer}
+.btn.pr{background:var(--lap);color:#fff}
+.mzbar{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 0;margin-bottom:18px}
+.mzbar button{min-height:56px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit}
+.mzbar b{font:800 17px Manrope,sans-serif}
+.mzbar small{font-size:13px;color:var(--mut);line-height:1.2;text-align:center}
+.mzbar button[aria-selected=true]{background:var(--lap);border-color:var(--lap);color:#fff}
+.mzbar button[aria-selected=true] small{color:#dfe6ff}
+.mzbar button.df:not([aria-selected=true]){border-color:var(--sf)}
+@media(max-width:520px){.mzbar{grid-template-columns:repeat(2,minmax(0,1fr))}.mzbar button{min-height:48px}}
+.usd{color:light-dark(#0b6f6f,#7fe0e0);white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.figs div{border-top:3px solid var(--tq);padding-top:8px}
+.figs b{display:block;font:800 clamp(20px,2.6vw,28px)/1.15 Manrope,sans-serif;overflow-wrap:anywhere}
+.figs small{color:var(--mut);font-size:13px}
+@media(max-width:520px){.figs{grid-template-columns:minmax(0,1fr)}}
+.strip{display:flex;height:42px;border-radius:10px;overflow:hidden;margin-bottom:14px;background:var(--line)}
+.strip i{display:block;height:100%}
+.rows{display:grid;gap:12px;margin-bottom:22px}
+.row .t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row .t b{font-family:Manrope,sans-serif}
+.row .bar{height:12px;border-radius:6px;background:var(--line);margin:5px 0 3px;overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:6px}
+.row .w{font-size:14px;color:var(--mut)}
+.row .s{font-size:13px;color:var(--mut)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:600;background:var(--sf);color:#2a1a00}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex{color:var(--mut);font-size:15px}
+.ex li{margin-bottom:6px}
+.ex b{color:var(--red);font-weight:600}
+ol.how{padding-inline-start:20px}ol.how li{margin-bottom:10px}
+ol.how small{display:block;color:var(--mut)}
+.note{border-inline-start:4px solid var(--sf);background:light-dark(#fff7e3,#2a2410);padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px}
+.alt{background:var(--tqs)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow div{background:var(--bg);border-radius:12px;padding:16px;position:relative}
+.flow b{font:800 20px Manrope,sans-serif;display:block;margin-bottom:4px}
+.flow small{color:var(--mut);display:block;margin-top:6px}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ayat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.ayat article{border-top:4px solid var(--lap);padding-top:12px}
+.ayat .ar{font-size:21px;margin:0 0 6px}
+.ayat p{margin:0 0 8px}
+.ayat .ref{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.apps article{background:var(--card);border-radius:12px;padding:16px}
+.apps h3{margin-bottom:4px}
+.apps p{margin:0 0 6px;font-size:15px}
+.apps .took{color:light-dark(#0b6f6f,#7fe0e0);font-size:14px}
+footer{background:var(--lap2);color:#dfe6ff;font-size:15px}
+footer p{max-width:80ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px}
+ul.books{padding-inline-start:20px}ul.books li{margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){.row .bar i,.strip i{transition:width .35s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<svg class="pat" width="100%" height="100%" aria-hidden="true"><defs><pattern id="g" width="96" height="96" patternUnits="userSpaceOnUse"><g fill="none" stroke="#5fe0e0" stroke-width="2"><path d="M48 6l12 30 30 12-30 12-12 30-12-30-30-12 30-12z"/><path d="M48 20l20 8 8 20-8 20-20 8-20-8-8-20 8-20z"/><circle cx="48" cy="48" r="8"/><path d="M0 0l18 18M96 0L78 18M0 96l18-18M96 96L78 78"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="in">
+<p class="ar">يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ</p>
+<h1>Meros taqsimoti</h1>
+<p>Qurʼon, Sunnat va ulamolar ijmoʻi asosida merosni hisoblash dasturi. Toʻrt mazhab boʻyicha hisoblaydi va natijalarni solishtiradi; har bir ulush yonida uning dalili koʻrsatiladi.</p>
+<nav class="scroll"><a href="#hisob">Hisoblash</a><a href="#tartib">Tartib</a><a href="#mazhablar">Mazhablar farqi</a><a href="#ulushlar">Ulushlar jadvali</a><a href="#dalillar">Dalillar</a><a href="#dasturlar">Mavjud dasturlar</a><a href="#manbalar">Manbalar</a></nav>
+</div>
+</header>
+
+<section class="band" id="hisob">
+<div class="in mzbar" id="mzbar" role="tablist" aria-label="Mazhab">
+<button type="button" role="tab" id="mz-hanafi" data-m="hanafi"><b>Hanafiy</b><small></small></button>
+<button type="button" role="tab" id="mz-shafii" data-m="shafii"><b>Shofiʼiy</b><small></small></button>
+<button type="button" role="tab" id="mz-maliki" data-m="maliki"><b>Molikiy</b><small></small></button>
+<button type="button" role="tab" id="mz-hanbali" data-m="hanbali"><b>Hanbaliy</b><small></small></button>
+</div>
+<div class="in tool">
+<form class="panel" id="f" autocomplete="off">
+<div class="presets" id="presets"></div>
+<fieldset><legend>Marhum</legend>
+<div class="seg"><label><input type="radio" name="sex" id="sex-m" value="m" checked> Erkak</label><label><input type="radio" name="sex" id="sex-f" value="f"> Ayol</label></div>
+</fieldset>
+<fieldset><legend>Mol-mulk</legend>
+<div class="money">
+<label>Umumiy meros (tarika)<input type="text" class="mon" id="estate" inputmode="decimal" autocomplete="off"></label>
+<label>Valyuta<input type="text" id="cur" maxlength="8"></label>
+<label>Dafn xarajatlari<input type="text" class="mon" id="funeral" inputmode="decimal" autocomplete="off"></label>
+<label>Qarzlar<input type="text" class="mon" id="debt" inputmode="decimal" autocomplete="off"></label>
+<label>Vasiyat (begonaga)<input type="text" class="mon" id="will" inputmode="decimal" autocomplete="off"></label>
+</div>
+<label class="chk"><input type="checkbox" id="usd-on"><span>Summalarni dollarda ($) ham koʻrsatish</span></label>
+<div class="money" id="usd-box"><label>Kurs: 1 $ = … soʻm<input type="text" class="mon" id="usd-rate" inputmode="decimal" autocomplete="off"></label><p class="ex" id="usd-src" style="margin:0;align-self:end"></p></div>
+</fieldset>
+<div id="heirs"></div>
+<details class="grp" id="d-arh"><summary>Zavil-arhom</summary><p class="ex">Faqat farz egasi va asaba boʻlmaganda meros oladilar.</p><div id="arhs"></div></details>
+<details class="grp" id="d-unc"><summary>Maxsus holat: homila, bedarak yoʻqolgan, xunso</summary>
+<div class="money">
+<label>Holat<select id="unc-type"><option value="none">Yoʻq</option><option value="homila">Homila (tugʻilmagan bola)</option><option value="mafqud">Bedarak yoʻqolgan (mafqud)</option><option value="xunso">Xunso (jinsi noaniq)</option></select></label>
+<label id="l-rel">Marhumga kim boʻladi<select id="unc-rel"><option value="child">Farzandi</option><option value="sonchild">Oʻgʻlining farzandi</option><option value="full">Tugʻishgan birodari</option><option value="pat">Otasi bir birodari</option><option value="mat">Onasi bir birodari</option></select></label>
+<label id="l-key">Bedarak yoʻqolgan kim<select id="unc-key"></select></label>
+</div>
+<p class="ex" id="unc-hint"></p>
+</details>
+<details class="grp" id="d-mun"><summary>Munosaxa yoki birga halok boʻlganlar</summary>
+<label class="chk"><input type="checkbox" id="mun-on"><span>Merosxoʻrlardan biri ham vafot etgan (2-marhum)</span></label>
+<div id="mun-box">
+<div class="seg"><label><input type="radio" name="munm" id="munm-m" value="m" checked> Taqsimotdan oldin vafot etdi</label><label><input type="radio" name="munm" id="munm-g" value="g"> Birga halok boʻldi</label></div>
+<div class="money" style="margin-top:10px">
+<label>2-marhum kim edi<select id="mun-key"></select></label>
+<label>2-marhumning oʻz mol-mulki<input type="text" class="mon" id="mun-estate" inputmode="decimal" autocomplete="off"></label>
+<label id="l-rev">1-marhum 2-marhumga kim boʻladi<select id="mun-rev"></select></label>
+</div>
+<p class="ex">2-marhumning jinsi va tirik merosxoʻrlari (1-marhumni kiritmang):</p>
+<div class="seg"><label><input type="radio" name="bsex" id="bsex-m" value="m" checked> Erkak</label><label><input type="radio" name="bsex" id="bsex-f" value="f"> Ayol</label></div>
+<div id="bheirs"></div>
+</div>
+</details>
+<div class="presets" style="margin:8px 0 0"><button type="button" class="btn" id="reset">Tozalash</button></div>
+</form>
+
+<div id="out" aria-live="polite">
+<h2 id="o-title">Natija</h2>
+<div class="figs" id="figs"></div>
+<div class="rows" id="rows"></div>
+<div id="tbl"></div>
+<div id="excl"></div>
+<div id="notes"></div>
+<div id="cmp"></div>
+<h3>Hisob yoʻli</h3>
+<ol class="how" id="how"></ol>
+<button type="button" class="btn pr" id="copy">Natijani nusxalash</button> <span id="cmsg" class="ex"></span>
+</div>
+</div></section>
+
+<section class="band alt" id="tartib"><div class="in">
+<h2>Merosdan oldin toʻrt haq</h2>
+<p style="max-width:68ch">Marhumning molidan ketma-ket toʻrt haq ado etiladi. Meros faqat oxirgi bosqichda boʻlinadi — «...qilingan vasiyat yoki qarzdan keyin» (Niso, 11–12).</p>
+<div class="flow">
+<div><b>1. Tajhiz</b>Kafan, dafn xarajatlari — isrofsiz, oʻrtacha miqdorda.<small>Ijmoʻ; as-Sirojiyya, kirish</small></div>
+<div><b>2. Qarzlar</b>Odamlar oldidagi barcha qarzlar toʻliq toʻlanadi.<small>Niso 11–12; Termiziy 2094 (Ali r.a.)</small></div>
+<div><b>3. Vasiyat</b>Merosxoʻr boʻlmagan kishiga, qolgan molning 1/3 qismidan oshmasdan.<small>Buxoriy 2742, Muslim 1628; Abu Dovud 2870</small></div>
+<div><b>4. Meros</b>Qolgani Qurʼon, Sunnat va ijmoʻ belgilagan ulushlarda boʻlinadi.<small>Niso 11, 12, 176</small></div>
+</div>
+<p class="ex" style="margin-top:16px">Merosdan toʻsiq (monelar): qotil oʻzi oʻldirgan kishidan meros olmaydi (Termiziy 2109, Ibn Moja 2645); musulmon kofirdan, kofir musulmondan meros olmaydi (Buxoriy 6764, Muslim 1614). Bunday kishilarni hisobga kiritmang.</p>
+</div></section>
+
+<section class="band" id="ulushlar"><div class="in">
+<h2>Farz ulushlar va ularning egalari</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Merosxoʻr</th><th>Ulush</th><th>Shart</th><th>Dalil</th></tr></thead><tbody id="ref"></tbody></table></div>
+<h3 style="margin-top:28px">Asabalar tartibi (qoldiqni oluvchilar)</h3>
+<p class="ex" style="max-width:70ch">«Farz ulushlarni egalariga bering, qolgani eng yaqin erkak kishiga» (Buxoriy 6732, Muslim 1615). Yuqoridagisi bor boʻlsa, pastdagisi mahrum boʻladi:</p>
+<ol class="how" id="asabalist"></ol>
+</div></section>
+
+<section class="band" id="mazhablar"><div class="in">
+<h2>Toʻrt mazhab qayerda farq qiladi</h2>
+<p style="max-width:70ch">Farz ulushlar va asosiy qoidalarda toʻrt mazhab ittifoq. Farq ijtihodiy masalalarda — quyidagilarning barchasi dasturda hisoblanadi:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Masala</th><th>Hanafiy</th><th>Shofiʼiy</th><th>Molikiy</th><th>Hanbaliy</th></tr></thead><tbody id="mzt"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="dalillar"><div class="in">
+<h2>Dalillar: oyat va hadislar</h2>
+<div class="ayat">
+<article><p class="ar">يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ</p><p>Alloh sizlarga farzandlaringiz haqida buyuradi: oʻgʻilga ikki qizning ulushi. Qizlar ikkitadan koʻp boʻlsa — 2/3, bitta boʻlsa — 1/2. Ota-onaning har biriga, farzand boʻlsa — 1/6; farzand boʻlmay, ota-ona merosxoʻr boʻlsa — onaga 1/3; aka-ukalar boʻlsa — onaga 1/6. Bu vasiyat yoki qarzdan keyin.</p><p class="ref">Niso surasi, 11-oyat (maʼno tarjimasi)</p></article>
+<article><p class="ar">وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ</p><p>Xotinlaringiz qoldirgan narsaning yarmi sizga, agar ularning farzandi boʻlmasa; farzandi boʻlsa — 1/4. Ularga (xotinlarga) siz qoldirganning 1/4 qismi, farzandingiz boʻlsa — 1/8. Kalola (ota va farzandsiz) kishining onasi bir birodari bitta boʻlsa — 1/6, koʻp boʻlsa — 1/3 da sherik.</p><p class="ref">Niso surasi, 12-oyat (maʼno tarjimasi)</p></article>
+<article><p class="ar">يَسْتَفْتُونَكَ قُلِ اللَّهُ يُفْتِيكُمْ فِي الْكَلَالَةِ</p><p>Kalola haqida: farzandsiz kishining bitta opa-singili boʻlsa — 1/2; ikkita boʻlsa — 2/3; aka-uka va opa-singillar boʻlsa — erkakka ikki ayol ulushi.</p><p class="ref">Niso surasi, 176-oyat (maʼno tarjimasi)</p></article>
+<article><p class="ar">أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا فَمَا بَقِيَ فَهُوَ لِأَوْلَى رَجُلٍ ذَكَرٍ</p><p>Farz ulushlarni egalariga bering, qolgani eng yaqin erkak kishiga. Asaba tizimining asosi.</p><p class="ref">Buxoriy 6732, Muslim 1615 (Ibn Abbos r.a.)</p></article>
+<article><p>Ibn Masʼud r.a. qiz, oʻgʻilning qizi va opa-singil masalasida: qizga 1/2, oʻgʻilning qiziga 2/3 ni toʻldirish uchun 1/6, qolgani opa-singilga — «Nabiy ﷺ shunday hukm qilganlar».</p><p class="ref">Buxoriy 6736</p></article>
+<article><p>Abu Bakr r.a. buviga meros haqida soʻraganda Mugʻira ibn Shuʼba va Muhammad ibn Maslama Nabiy ﷺ buviga 1/6 berganlariga guvohlik berdilar.</p><p class="ref">Abu Dovud 2894, Termiziy 2100, Ibn Moja 2724</p></article>
+<article><p>Saʼd ibn Abu Vaqqos r.a.ga: «Uchdan bir, uchdan bir ham koʻp» — vasiyat 1/3 dan oshmaydi. «Merosxoʻrga vasiyat yoʻq».</p><p class="ref">Buxoriy 2742, Muslim 1628; Abu Dovud 2870, Termiziy 2120</p></article>
+<article><p>Avl: Umar r.a. davrida ulushlar yigʻindisi molga sigʻmay qolganda sahobalar maslahati bilan barcha ulushlar mutanosib kamaytirildi va bunga ijmoʻ boʻldi. Umariyatayn — er/xotin, ota va ona masalasida onaga qoldiqning 1/3 qismi.</p><p class="ref">Bayhaqiy, as-Sunan al-kubro; Ibn Qudoma, al-Mugʻniy</p></article>
+</div>
+</div></section>
+
+<section class="band" id="dasturlar" style="background:var(--card)"><div class="in">
+<h2>Dunyoda mavjud dasturlar va ulardan olingan andozalar</h2>
+<p style="max-width:70ch">Bunday dasturlar mavjud, ammo oʻzbek tilida va har bir ulush dalili bilan koʻrsatadigan veb-dastur topilmadi. Yaqinlari:</p>
+<div class="apps" id="apps"></div>
+</div></section>
+
+<section class="band alt" id="manbalar"><div class="in cols">
+<div><h2>Manbalar</h2>
+<ul class="books">
+<li><b>Qurʼoni Karim</b> — Niso surasi 11, 12, 176-oyatlar; Anfol 75.</li>
+<li><b>Sahih al-Buxoriy</b>, Faroiz kitobi (6732, 6736, 6764), Vasiyatlar kitobi (2742).</li>
+<li><b>Sahih Muslim</b> 1614, 1615, 1628.</li>
+<li><b>Sunan</b>: Abu Dovud 2870, 2894; Termiziy 2094, 2100, 2109, 2120; Ibn Moja 2645, 2724.</li>
+<li><b>Sirojiddin as-Sajovandiy</b> — «as-Sirojiyya» (al-Faroiz as-Sirojiyya), Movarounnahr hanafiy faroiz ilmining asosiy matni; Sayyid Sharif Jurjoniy sharhi.</li>
+<li><b>Ibn Obidin</b> — «Radd al-muhtor», Faroiz kitobi (mutaaxxir hanafiy fatvolari, turmush oʻrtogʻiga radd).</li>
+<li><b>Ibn Qudoma</b> — «al-Mugʻniy», Faroiz kitobi (mazhablar ixtilofi).</li>
+<li><b>Shofiʼiy:</b> an-Navaviy — «Minhoj at-tolibin», «Ravzat at-tolibin»; ar-Rahbiyya matni va sharhlari.</li>
+<li><b>Molikiy:</b> Xalil — «al-Muxtasar»; ad-Dardir — «ash-Sharh al-kabir» (Dasuqiy hoshiyasi bilan).</li>
+<li><b>Hanbaliy:</b> Ibn Qudoma — «al-Mugʻniy»; al-Buhutiy — «Kashshof al-qinoʻ».</li>
+<li><b>al-Mavsuʼa al-fiqhiyya al-Kuvaytiyya</b>, «Irs», «Haml», «Mafqud», «Xunso» moddalari.</li>
+</ul></div>
+<div><h2>Muhim eslatma</h2>
+<div class="note">Bu dastur — taʼlim va dastlabki hisob uchun. Haqiqiy taqsimotdan oldin natijani malakali mufti yoki imom-xatib bilan tekshiring. Oʻzbekiston Respublikasi Fuqarolik kodeksi boʻyicha qonuniy meros tartibi shariat tartibidan farq qiladi; shariat boʻyicha boʻlish merosxoʻrlarning oʻzaro roziligi va notarial kelishuv orqali amalga oshiriladi.</div>
+<p class="ex">2-versiyada soddalashtirilgan joylar: zavil-arhom har guruh bitta vosita orqali deb olinadi; bir vaqtda faqat bitta maxsus holat (homila, mafqud yoki xunso) va bitta 2-marhum hisoblanadi; nevaraning pastki avlodlari, katta bobo-buvilar kiritilmagan. Murakkab holatlarda albatta mutaxassisga murojaat qiling.</p>
+</div>
+</div></section>
+
+<footer class="band"><div class="in"><p>Meros taqsimoti, 2-versiya. Toʻrt mazhab, homila, mafqud, xunso, zavil-arhom, munosaxa va birga halok boʻlganlar. Kiritilgan maʼlumotlar faqat sizning brauzeringizda saqlanadi.</p></div></footer>
+<script>{
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const lcm=(a,b)=>a/gcd(a,b)*b;
+class Fr{constructor(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);this.n=n/g;this.d=d/g}
+add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d)}sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d)}
+mul(o){return new Fr(this.n*o.n,this.d*o.d)}div(o){return new Fr(this.n*o.d,this.d*o.n)}
+cmp(o){return this.n*o.d-o.n*this.d}val(){return this.n/this.d}s(){return this.d===1?''+this.n:this.n+'/'+this.d}}
+const fr=(n,d)=>new Fr(n,d),ZERO=fr(0,1),ONE=fr(1,1);
+const HEIRS=[
+{k:'husband',l:'Er',g:'m',max:1,sex:'f',grp:'Turmush oʻrtogʻi'},
+{k:'wives',l:'Xotin',g:'f',max:4,sex:'m',grp:'Turmush oʻrtogʻi'},
+{k:'father',l:'Ota',g:'m',max:1,grp:'Ota-ona, bobo-buvi'},
+{k:'mother',l:'Ona',g:'f',max:1,grp:'Ota-ona, bobo-buvi'},
+{k:'gf',l:'Bobo (otaning otasi)',g:'m',max:1,grp:'Ota-ona, bobo-buvi'},
+{k:'pgm',l:'Buvi (otaning onasi)',g:'f',max:1,grp:'Ota-ona, bobo-buvi'},
+{k:'mgm',l:'Buvi (onaning onasi)',g:'f',max:1,grp:'Ota-ona, bobo-buvi'},
+{k:'son',l:'Oʻgʻil',g:'m',max:30,grp:'Farzandlar va nevaralar'},
+{k:'dau',l:'Qiz',g:'f',max:30,grp:'Farzandlar va nevaralar'},
+{k:'ss',l:'Nevara (oʻgʻilning oʻgʻli)',g:'m',max:30,grp:'Farzandlar va nevaralar'},
+{k:'sd',l:'Nevara qiz (oʻgʻilning qizi)',g:'f',max:30,grp:'Farzandlar va nevaralar'},
+{k:'fb',l:'Tugʻishgan aka-uka',g:'m',max:30,grp:'Aka-uka, opa-singil'},
+{k:'fs',l:'Tugʻishgan opa-singil',g:'f',max:30,grp:'Aka-uka, opa-singil'},
+{k:'pb',l:'Otasi bir aka-uka',g:'m',max:30,grp:'Aka-uka, opa-singil'},
+{k:'ps',l:'Otasi bir opa-singil',g:'f',max:30,grp:'Aka-uka, opa-singil'},
+{k:'mb',l:'Onasi bir aka-uka',g:'m',max:30,grp:'Aka-uka, opa-singil'},
+{k:'ms',l:'Onasi bir opa-singil',g:'f',max:30,grp:'Aka-uka, opa-singil'},
+{k:'fbs',l:'Tugʻishgan aka-ukaning oʻgʻli',g:'m',max:30,grp:'Uzoqroq asabalar'},
+{k:'pbs',l:'Otasi bir aka-ukaning oʻgʻli',g:'m',max:30,grp:'Uzoqroq asabalar'},
+{k:'fu',l:'Tugʻishgan amaki',g:'m',max:30,grp:'Uzoqroq asabalar'},
+{k:'pu',l:'Otasi bir amaki',g:'m',max:30,grp:'Uzoqroq asabalar'},
+{k:'fus',l:'Tugʻishgan amakining oʻgʻli',g:'m',max:30,grp:'Uzoqroq asabalar'},
+{k:'pus',l:'Otasi bir amakining oʻgʻli',g:'m',max:30,grp:'Uzoqroq asabalar'}];
+const LBL=Object.fromEntries(HEIRS.map(x=>[x.k,x.l]));
+const MZ={hanafi:'Hanafiy',shafii:'Shofiʼiy',maliki:'Molikiy',hanbali:'Hanbaliy'};
+const SRC={
+q11:'Niso surasi, 11-oyat',q12:'Niso surasi, 12-oyat',q176:'Niso surasi, 176-oyat',
+asaba:'Buxoriy 6732, Muslim 1615',ibnmas:'Buxoriy 6736 (Ibn Masʼud r.a.)',
+gm:'Abu Dovud 2894, Termiziy 2100, Ibn Moja 2724',
+gmH:'Ibn Masʼud r.a. rivoyati (Termiziy, Faroiz abvobi): buvi oʻgʻli tirik boʻla turib 1/6 olgan — Hanbaliy mazhabi',
+umar:'Umar r.a. hukmi, sahobalar ijmoʻi («Umariyatayn»)',
+jadd:'Ijmoʻ: bobo ota oʻrnida; Abu Bakr va Ibn Abbos r.a. qavli — Hanafiy mazhabi',
+zayd:'Zayd ibn Sobit r.a. usuli (muqosama); Ibn Qudoma, al-Mugʻniy, «Bobo aka-ukalar bilan» bobi',
+akd:'«Akdariya» masalasi — Zayd ibn Sobit r.a. hukmi',
+malikiya:'«Molikiya» masalasi — Imom Molik ijtihodi (ad-Dardir, ash-Sharh al-kabir)',
+musht:'«Mushtaraka» — Umar r.a.ning keyingi hukmi (Bayhaqiy, as-Sunan al-kubro)',
+awl:'Umar r.a. davrida sahobalar ijmoʻi («Avl»)',
+radd:'Anfol surasi, 75-oyat; Ali va Ibn Masʼud r.a. qavli',
+hajb:'Faroiz kitoblari, «Hajb» bobi'};
+const ARH=[
+{k:'dsn',l:'Qizning oʻgʻli',g:'m',cls:1,px:'dau'},{k:'dsd',l:'Qizning qizi',g:'f',cls:1,px:'dau'},
+{k:'mgf',l:'Onaning otasi',g:'m',cls:2,px:'mother'},
+{k:'fsn',l:'Opa-singilning oʻgʻli',g:'m',cls:3,px:'fs'},{k:'fsd',l:'Opa-singilning qizi',g:'f',cls:3,px:'fs'},
+{k:'fbd',l:'Aka-ukaning qizi',g:'f',cls:3,px:'fb'},{k:'mbc',l:'Onasi bir aka-ukaning farzandi',g:'x',cls:3,px:'mb'},
+{k:'amma',l:'Amma (otaning opa-singlisi)',g:'f',cls:4,px:'father'},{k:'amu',l:'Onasi bir amaki',g:'m',cls:4,px:'father'},
+{k:'toga',l:'Togʻa',g:'m',cls:4,px:'mother'},{k:'xola',l:'Xola',g:'f',cls:4,px:'mother'}];
+const ALBL=Object.fromEntries(ARH.map(x=>[x.k,x.l]));
+const split21=(tot,ks,C,G)=>{const u=ks.reduce((a,k)=>a+C(k)*(G(k)==='m'?2:1),0);const o={};ks.forEach(k=>{if(C(k))o[k]=tot.mul(fr(C(k)*(G(k)==='m'?2:1),u))});return o};
+function arhamDist(a,mz){const A=k=>Math.max(0,(a&&a[k])|0);const G=k=>ARH.find(x=>x.k===k).g;const out={},why=[];
+if(!ARH.some(x=>A(x.k)))return null;
+if(mz==='hanafi'){
+ const cl=[1,2,3,4].find(c=>ARH.some(x=>x.cls===c&&A(x.k)));
+ if(cl===1){Object.assign(out,split21(ONE,['dsn','dsd'],A,G));why.push('1-sinf (qizning farzandlari) boshqalardan oldin; erkakka ikki ayol ulushi')}
+ else if(cl===2){out.mgf=ONE;why.push('2-sinf: onaning otasi')}
+ else if(cl===3){const full=['fsn','fsd','fbd'].filter(k=>A(k));
+  if(full.length){Object.assign(out,split21(ONE,full,A,G));why.push('3-sinf: tugʻishgan aka-uka/opa-singil farzandlari onasi bir birodar farzandidan kuchli; Abu Yusuf qavli boʻyicha shaxslar soniga qarab 2:1 (Imom Muhammad asllarga qarab boʻladi)')}
+  else{out.mbc=ONE;why.push('3-sinf: onasi bir birodar farzandlari teng')}}
+ else{const P=A('amma')?['amma']:A('amu')?['amu']:[];const Mm=['toga','xola'].filter(k=>A(k));
+  const pt=P.length&&Mm.length?fr(2,3):P.length?ONE:ZERO,mt=ONE.sub(pt);
+  if(P.length)Object.assign(out,split21(pt,P,A,G));if(Mm.length)Object.assign(out,split21(mt,Mm,A,G));
+  why.push('4-sinf: ota tomoni (amma, amaki) 2/3, ona tomoni (togʻa, xola) 1/3'+(A('amma')&&A('amu')?'; tugʻishgan amma onasi bir amakidan kuchli':'')+'; erkakka ikki ayol ulushi')}
+ return{out,why,m:'Ahl al-qaroba usuli (Hanafiy): sinflar tartibi — as-Sirojiyya, «Zavil-arhom» bobi'}}
+const grp={};ARH.forEach(x=>{if(A(x.k))(grp[x.px]=grp[x.px]||[]).push(x.k)});
+if(grp.mother&&A('mgf'))grp.mother=['mgf'];
+const ph={sex:'m',mz};Object.keys(grp).forEach(p=>ph[p]=1);
+const r=calc(ph);
+r.rows.forEach(row=>{if(!row.f||!grp[row.k])return;const g=grp[row.k];const n=g.reduce((a,k)=>a+A(k),0);g.forEach(k=>out[k]=row.f.mul(fr(A(k),n)))});
+Object.keys(grp).forEach(p=>{if(!r.rows.find(x=>x.k===p&&x.f&&x.f.n))why.push(grp[p].map(k=>ALBL[k]).join(', ')+' — ular oʻrnini bosgan '+LBL[p].toLowerCase()+' mahrum boʻlgani uchun mahrum')});
+why.push('Har biri oʻzi orqali bogʻlangan merosxoʻr oʻrniga qoʻyiladi: '+Object.keys(grp).map(p=>grp[p].map(k=>ALBL[k]).join(', ')+' → '+LBL[p]).join('; ')+'. Bir guruh ichida erkak-ayol teng');
+return{out,why,m:'Ahl at-tanzil usuli ('+MZ[mz]+', mutaaxxir ulamolar): Ibn Qudoma, al-Mugʻniy, «Zavil-arhom» bobi. Soddalashtirilgan: har guruh bitta vosita orqali deb olinadi'}}
+function calc(h){
+const mz=h.mz||'hanafi',HAN=mz==='hanafi';
+const N=k=>Math.max(0,h[k]|0);const male=h.sex==='m';
+const cnt={};HEIRS.forEach(x=>{cnt[x.k]=(x.sex&&x.sex!==h.sex)?0:N(x.k)});
+const C=k=>cnt[k],G=k=>HEIRS.find(x=>x.k===k).g;
+const sons=C('son'),dau=C('dau'),ss=C('ss'),sd=C('sd');
+const maleDesc=sons+ss>0,femDesc=dau+sd>0,desc=maleDesc||femDesc;
+const F=C('father')>0,GF=C('gf')>0&&!F,M=C('mother')>0;
+const sib=C('fb')+C('fs')+C('pb')+C('ps')+C('mb')+C('ms');
+const broN=C('fb')+C('pb'),sisN=C('fs')+C('ps'),mN=C('mb')+C('ms');
+const fard={},why={},src={},excl={},typ={},notes=[],steps=[];
+const setF=(k,f,w,s)=>{fard[k]=f;why[k]=w;src[k]=s};
+const ex=(k,w)=>{if(C(k)>0)excl[k]=w};
+let spouseKey=null;
+if(!male&&C('husband')){spouseKey='husband';setF('husband',desc?fr(1,4):fr(1,2),desc?'Marhumaning farzandi (yoki oʻgʻlining farzandi) bor — 1/4':'Farzand yoʻq — 1/2',SRC.q12)}
+if(male&&C('wives')){spouseKey='wives';setF('wives',desc?fr(1,8):fr(1,4),(desc?'Farzand bor — 1/8':'Farzand yoʻq — 1/4')+(C('wives')>1?', xotinlar oʻrtasida teng':''),SRC.q12)}
+const spF=spouseKey?fard[spouseKey]:ZERO;
+const malikiya=mz==='maliki'&&GF&&!desc&&mN>=2&&broN>0&&spouseKey==='husband'&&(M||C('pgm')||C('mgm'));
+const jadd=GF&&!maleDesc&&!HAN&&broN+sisN>0&&!malikiya;
+let fatherAsaba=false,gfAsaba=false;
+if(F){if(maleDesc)setF('father',fr(1,6),'Oʻgʻil farzand bor — faqat 1/6',SRC.q11);
+ else if(femDesc){setF('father',fr(1,6),'Faqat qiz farzand bor — 1/6 + qoldiq (asaba)',SRC.q11+'; '+SRC.asaba);fatherAsaba=true}
+ else fatherAsaba=true}
+if(C('gf')){if(F)ex('gf','Ota bor — bobo mahrum');
+ else if(!jadd){if(maleDesc)setF('gf',fr(1,6),'Ota yoʻq, oʻgʻil farzand bor — 1/6 (ota oʻrnida)',SRC.jadd.split(';')[0]);
+  else if(femDesc){setF('gf',fr(1,6),'Ota yoʻq, faqat qiz farzand bor — 1/6 + qoldiq',SRC.jadd.split(';')[0]);gfAsaba=true}
+  else gfAsaba=true}}
+if(M){if(desc)setF('mother',fr(1,6),'Farzand bor — 1/6',SRC.q11);
+ else if(sib>=2)setF('mother',fr(1,6),'Ikki va undan ortiq aka-uka/opa-singil bor — 1/6',SRC.q11);
+ else if(F&&spouseKey){const f=ONE.sub(spF).div(fr(3,1));setF('mother',f,'Umariya masalasi: turmush oʻrtogʻi ulushidan keyingi qoldiqning 1/3 qismi = '+f.s(),SRC.umar)}
+ else setF('mother',fr(1,3),'Farzand ham, 2+ birodar ham yoʻq — 1/3',SRC.q11)}
+const gms=[];
+if(C('pgm')){if(M)ex('pgm','Ona bor — buvilar mahrum');else if(F&&mz!=='hanbali')ex('pgm','Ota bor — otaning onasi mahrum ('+MZ[mz]+')');else gms.push('pgm')}
+if(C('mgm')){if(M)ex('mgm','Ona bor — buvilar mahrum');else gms.push('mgm')}
+gms.forEach(k=>setF(k,fr(1,6*gms.length),(gms.length>1?'Ikki buvi 1/6 ni teng boʻlishadi':'Ona yoʻq — buvi 1/6')+(k==='pgm'&&F?' (Hanbaliy: oʻgʻli — ota tirik boʻlsa ham oladi)':''),k==='pgm'&&F?SRC.gmH:SRC.gm));
+if(dau&&!sons)setF('dau',dau===1?fr(1,2):fr(2,3),dau===1?'Yolgʻiz qiz, oʻgʻil yoʻq — 1/2':'Ikki va undan ortiq qiz, oʻgʻil yoʻq — 2/3',SRC.q11);
+if(sons){ex('ss','Oʻgʻil bor — nevaralar mahrum');ex('sd','Oʻgʻil bor — nevaralar mahrum')}
+else if(sd&&!ss){if(dau===0)setF('sd',sd===1?fr(1,2):fr(2,3),'Qiz farzand yoʻq — qiz oʻrnida '+(sd===1?'1/2':'2/3'),SRC.q11);
+ else if(dau===1)setF('sd',fr(1,6),'Bitta qiz 1/2 oldi — nevara qiz(lar)ga 2/3 ni toʻldirish uchun 1/6',SRC.ibnmas);
+ else ex('sd','Ikki+ qiz 2/3 ni toʻliq oldi, nevara qizni asaba qiluvchi nevara oʻgʻil yoʻq')}
+if(mN){const r=desc?'Farzand (yoki nevara) bor':F?'Ota bor':GF?'Bobo bor':null;
+ if(r){ex('mb',r+' — onasi bir birodarlar mahrum');ex('ms',r+' — onasi bir birodarlar mahrum')}
+ else{const t=mN===1?fr(1,6):fr(1,3);['mb','ms'].forEach(k=>C(k)&&setF(k,t.mul(fr(C(k),mN)),(mN===1?'Yolgʻiz — 1/6':'Ikki va undan ortiq — 1/3, erkak-ayol teng')+' (kalola)',SRC.q12))}}
+const blk=maleDesc?'Oʻgʻil yoki nevara oʻgʻil bor':F?'Ota bor':(GF&&!jadd)?(malikiya?'Bobo bor («Molikiya» masalasi)':'Bobo bor (Hanafiy: bobo birodarlarni mahrum qiladi)'):null;
+let fsMG=false,psMG=false;
+if(blk){['fb','fs','pb','ps'].forEach(k=>ex(k,blk+' — mahrum'))}
+else if(!jadd){
+ if(C('fs')&&!C('fb')){if(femDesc)fsMG=true;else setF('fs',C('fs')===1?fr(1,2):fr(2,3),C('fs')===1?'Yolgʻiz tugʻishgan opa-singil — 1/2':'Ikki+ tugʻishgan opa-singil — 2/3',SRC.q176)}
+ const pBlk=C('fb')?'Tugʻishgan aka-uka bor':fsMG?'Tugʻishgan opa-singil qizlar bilan asaba boʻldi':null;
+ if(pBlk){ex('pb',pBlk+' — mahrum');ex('ps',pBlk+' — mahrum')}
+ else if(C('ps')&&!C('pb')){
+  if(C('fs')>=2)ex('ps','Ikki+ tugʻishgan opa-singil 2/3 ni oldi, asaba qiluvchi aka-uka yoʻq');
+  else if(femDesc)psMG=true;
+  else if(C('fs')===1)setF('ps',fr(1,6),'Bitta tugʻishgan opa-singil 1/2 oldi — 2/3 ni toʻldirish uchun 1/6',SRC.q176+'; ijmoʻ');
+  else setF('ps',C('ps')===1?fr(1,2):fr(2,3),'Tugʻishgan opa-singil yoʻq — '+(C('ps')===1?'1/2':'2/3'),SRC.q176)}}
+const FAR=['fbs','pbs','fu','pu','fus','pus'];
+if(jadd)FAR.forEach(k=>ex(k,'Bobo bor — mahrum'));
+// grandfather with siblings (Zayd ibn Thabit method)
+if(jadd){
+ const fk0=Object.keys(fard),Fd=fk0.reduce((a,k)=>a.add(fard[k]),ZERO);
+ if(spouseKey==='husband'&&fard.mother&&fard.mother.cmp(fr(1,3))===0&&fk0.length===2&&sisN===1&&broN===0){
+  const sk=C('fs')?'fs':'ps';fard.husband=fr(9,27);fard.mother=fr(6,27);
+  setF('gf',fr(8,27),'Akdariya: bobo 1/6, opa-singil 1/2 (avl 9 ga), soʻng ikkalasining ulushi (4/9) 2:1 boʻlinadi',SRC.akd);
+  setF(sk,fr(4,27),'Akdariya: bobo bilan birga 2:1',SRC.akd);typ.gf=typ[sk]='Akdariya';
+  steps.push({t:'Akdariya',d:'Er 1/2, ona 1/3, bobo 1/6, opa-singil 1/2 → avl 9; bobo va opa-singil ulushi (1+3=4) ular oʻrtasida 2:1 → masala 27: er 9, ona 6, bobo 8, opa-singil 4.',s:SRC.akd})}
+ else{
+  const R=ONE.sub(Fd),units=2+2*broN+sisN;let g,how;
+  if(!fk0.length){const a=fr(2,units),b=fr(1,3);if(a.cmp(b)>=0){g=a;how='muqosama (aka-uka kabi) foydaliroq'}else{g=b;how='butun molning 1/3 qismi foydaliroq'}}
+  else if(R.cmp(fr(1,6))<=0){g=fr(1,6);how='farz ulushlardan keyin 1/6 dan kam qoldi — bobo 1/6 oladi'}
+  else{const c=[[R.mul(fr(2,units)),'muqosama'],[R.div(fr(3,1)),'qoldiqning 1/3 qismi'],[fr(1,6),'butun molning 1/6 qismi']].sort((x,y)=>y[0].cmp(x[0]))[0];g=c[0];how=c[1]+' foydaliroq'}
+  setF('gf',g,'Bobo aka-uka/opa-singillar bilan: '+how,SRC.zayd);typ.gf='Muqosama';
+  steps.push({t:'Bobo va birodarlar (muqosama)',d:'Bobo bir aka-uka kabi hisoblanib (birlik: bobo 2, aka-uka 2, opa-singil 1; jami '+units+'), unga eng foydali variant beriladi: '+how+' = '+g.s()+'.'+(C('fb')+C('fs')&&C('pb')+C('ps')?' «Muʼodda»: otasi bir birodarlar bobo bilan sanoqqa kiritiladi, lekin ulushi tugʻishganlarga qaytadi.':''),s:SRC.zayd});
+  let Sx=R.sub(g);if(Sx.cmp(ZERO)<0)Sx=ZERO;const sk=['fb','fs','pb','ps'];
+  const give=(o,w)=>Object.keys(o).forEach(k=>{setF(k,o[k],w,SRC.zayd);typ[k]='Muqosama'});
+  if(!Sx.n)sk.forEach(k=>ex(k,'Boboga 1/6 berilgach hech narsa qolmadi'));
+  else if(C('fb')){give(split21(Sx,['fb','fs'],C,G),'Bobo bilan muqosama: qolgani tugʻishgan birodarlarga 2:1');ex('pb','Muʼodda: sanoqqa kirdi, ulushi tugʻishgan aka-ukaga');ex('ps','Muʼodda: sanoqqa kirdi, ulushi tugʻishgan aka-ukaga')}
+  else if(C('fs')&&C('pb')+C('ps')){const cap=C('fs')===1?fr(1,2):fr(2,3);const fsS=Sx.cmp(cap)<0?Sx:cap;give({fs:fsS},'Muʼodda: tugʻishgan opa-singil oʻz farzigacha ('+cap.s()+') oladi');const rest=Sx.sub(fsS);
+   if(rest.n>0)give(split21(rest,['pb','ps'],C,G),'Muʼodda: tugʻishgan opa-singildan ortgani otasi bir birodarlarga');else{ex('pb','Muʼodda: tugʻishgan opa-singil farzini olgach hech narsa qolmadi');ex('ps','Muʼodda: tugʻishgan opa-singil farzini olgach hech narsa qolmadi')}}
+  else give(split21(Sx,sk.filter(k=>C(k)),C,G),'Bobo bilan muqosama: qolgani erkakka ikki ayol ulushi')}}
+const ranks=[
+ [()=>sons>0,['son','dau'],'Oʻgʻil(lar) asaba; qizlar ular bilan birga: oʻgʻilga ikki qiz ulushi',SRC.q11],
+ [()=>ss>0&&!sons,['ss','sd'],'Nevara oʻgʻil asaba; nevara qizlar u bilan 2:1',SRC.q11+'; '+SRC.asaba],
+ [()=>fatherAsaba,['father'],'Ota asaba (qoldiqni oladi)',SRC.q11+'; '+SRC.asaba],
+ [()=>gfAsaba,['gf'],'Bobo asaba (ota oʻrnida)',malikiya?SRC.malikiya:SRC.jadd],
+ [()=>!blk&&!jadd&&C('fb')>0,['fb','fs'],'Tugʻishgan aka-uka asaba; opa-singil u bilan 2:1',SRC.q176],
+ [()=>fsMG,['fs'],'Tugʻishgan opa-singil qiz(lar) bilan «asaba maʼal-gʻayr»',SRC.ibnmas],
+ [()=>!blk&&!jadd&&!C('fb')&&!fsMG&&C('pb')>0,['pb','ps'],'Otasi bir aka-uka asaba; opa-singil u bilan 2:1',SRC.q176],
+ [()=>psMG,['ps'],'Otasi bir opa-singil qiz(lar) bilan «asaba maʼal-gʻayr»',SRC.ibnmas],
+ ...FAR.map(k=>[()=>!jadd&&C(k)>0,[k],LBL[k]+' — eng yaqin erkak asaba',SRC.asaba])];
+let win=null;for(const r of ranks)if(r[0]()){win=r;break}
+const asabaKeys=win?win[1].filter(k=>C(k)>0):[];
+if(win){const wl=LBL[win[1][0]];FAR.forEach(k=>{if(C(k)&&!asabaKeys.includes(k)&&!excl[k])excl[k]='Yaqinroq asaba ('+wl+') bor — mahrum'})}
+const fk=Object.keys(fard);
+let S=fk.reduce((a,k)=>a.add(fard[k]),ZERO);
+let asl=fk.reduce((a,k)=>lcm(a,fard[k].d),1);
+steps.unshift({t:'Farz ulushlar',d:fk.map(k=>LBL[k]+': '+fard[k].s()).join(', ')||'Farz ulush egasi yoʻq'});
+const fin={};fk.forEach(k=>fin[k]=fard[k]);
+let mode='normal',arhamShare=ZERO,baytShare=ZERO,res=ZERO,arh=null;
+if(fk.length)steps.push({t:'Masalaning asli',d:'Maxrajlarning EKUKi = '+asl+'. Farz ulushlar yigʻindisi = '+S.mul(fr(asl,1)).s()+'/'+asl});
+if(S.cmp(ONE)>0){mode='awl';fk.forEach(k=>fin[k]=fard[k].div(S));
+ steps.push({t:'Avl (ulushlarni mutanosib kamaytirish)',d:'Ulushlar yigʻindisi 1 dan oshdi: masala '+asl+' dan '+S.mul(fr(asl,1)).s()+' ga «avl» qilinadi. Har kimning ulushi mutanosib kamayadi.'+(asabaKeys.length?' Asabaga hech narsa qolmadi.':''),s:SRC.awl})}
+const hasArh=h.arh&&ARH.some(x=>(h.arh[x.k]|0)>0);
+const jum=mz==='shafii'||mz==='maliki';
+if(win){res=ONE.sub(S);if(res.cmp(ZERO)<0)res=ZERO;
+ const units=asabaKeys.reduce((a,k)=>a+C(k)*(G(k)==='m'?2:1),0);
+ asabaKeys.forEach(k=>{const u=C(k)*(G(k)==='m'?2:1);fin[k]=(fin[k]||ZERO).add(res.mul(fr(u,units)));
+  why[k]=(why[k]?why[k]+'; ':'')+win[2];src[k]=(src[k]?src[k]+'; ':'')+win[3]});
+ steps.push({t:'Asaba (qoldiq)',d:res.cmp(ZERO)>0?'Qoldiq '+res.s()+' — '+asabaKeys.map(k=>LBL[k]).join(' va ')+(asabaKeys.length>1?' oʻrtasida erkakka ikki ayol ulushi hisobida':'')+' beriladi.':'Farz ulushlardan keyin hech narsa qolmadi.',s:SRC.asaba});
+ if(jum&&win[1][0]==='fb'&&!res.n&&spouseKey==='husband'&&mN>=2&&(fard.mb||fard.ms)){
+  const pool=(fin.mb||ZERO).add(fin.ms||ZERO),heads=mN+C('fb')+C('fs');
+  ['mb','ms','fb','fs'].forEach(k=>{if(C(k)){fin[k]=pool.mul(fr(C(k),heads));typ[k]='Mushtaraka';why[k]='Mushtaraka: tugʻishgan va onasi bir birodarlar 1/3 ni boshiga teng boʻlishadi (hammasi bir onadan)';src[k]=SRC.musht}});
+  steps.push({t:'Mushtaraka',d:'Tugʻishgan aka-ukalar ham ona tomondan qarindosh boʻlgani uchun onasi bir birodarlar bilan 1/3 da teng sherik qilinadi ('+MZ[mz]+').',s:SRC.musht})}}
+else if(S.cmp(ONE)<0){
+ const others=fk.filter(k=>k!==spouseKey);
+ if(others.length){mode='radd';const rem=ONE.sub(spF);const so=others.reduce((a,k)=>a.add(fard[k]),ZERO);
+  others.forEach(k=>fin[k]=rem.mul(fard[k]).div(so));
+  steps.push({t:'Radd (ortgan qismni qaytarish)',d:'Asaba yoʻq, '+ONE.sub(S).s()+' ortib qoldi. U '+(spouseKey?'turmush oʻrtogʻidan tashqari ':'')+'farz egalariga ulushlari nisbatida qaytariladi'+(spouseKey?' (turmush oʻrtogʻiga radd qilinmaydi)':'')+'.',s:SRC.radd});
+  if(jum)notes.push(MZ[mz]+' mazhabining asl qavlida ortgan qism bayt ul-molga beriladi. Bayt ul-mol shariat boʻyicha tartibli boʻlmagani uchun mutaaxxir '+MZ[mz].toLowerCase()+' ulamolar radd bilan fatvo berganlar — hisob shu fatvo boʻyicha.')}
+ else{const rest=ONE.sub(spF);
+  if(hasArh){mode='arham';arhamShare=rest;arh=arhamDist(h.arh,mz);
+   steps.push({t:'Zavil-arhom',d:(spouseKey?'Turmush oʻrtogʻi oʻz ulushini oldi. ':'')+'Farz egasi ham, asaba ham yoʻq — '+rest.s()+' zavil-arhomga. '+arh.m+'. '+arh.why.join('. ')+'.',s:SRC.radd});
+   if(jum)notes.push(MZ[mz]+' mazhabining asl qavlida zavil-arhom emas, bayt ul-mol oladi; mutaaxxir ulamolar fatvosi bilan zavil-arhomga beriladi.')}
+  else if(spouseKey){mode='raddSpouse';fin[spouseKey]=ONE;steps.push({t:'Turmush oʻrtogʻiga radd',d:'Boshqa merosxoʻr ham, zavil-arhom ham yoʻq. Mutaaxxir ulamolar fatvosiga koʻra (bayt ul-mol tartibli boʻlmagani uchun) qoldiq turmush oʻrtogʻiga qaytariladi.',s:'Ibn Obidin, «Radd al-muhtor», Faroiz kitobi'})}
+  else{mode='bayt';baytShare=ONE;steps.push({t:'Bayt ul-mol',d:'Hech qanday merosxoʻr koʻrsatilmagan. Shariatda bunday mol bayt ul-molga (umum manfaatiga) oʻtadi.'})}}}
+if(GF&&!maleDesc&&broN+sisN>0){if(HAN)notes.push('Bobo va aka-uka/opa-singillar: Abu Hanifa (Abu Bakr, Ibn Abbos r.a.) fikricha bobo ularni mahrum qiladi. Imomayn (Abu Yusuf, Muhammad), Shofiʼiy, Molikiy va Hanbaliy — Zayd ibn Sobit r.a. qavli boʻyicha muqosama qiladi. Boshqa mazhabni tanlab solishtiring.');
+ else if(malikiya)notes.push('«Molikiya»: agar bobo boʻlmaganida onasi bir birodarlar 1/3 ni olib, aka-ukaga hech narsa qolmas edi; shuning uchun bobo 1/3 ni oladi va aka-ukalar mahrum (Imom Molik). Shofiʼiy va Hanbaliyda bobo 1/6, aka-uka 1/6.');
+ else notes.push('Hanafiy mazhabida (Abu Hanifa) bobo aka-uka va opa-singillarni mahrum qiladi; bu yerda '+MZ[mz]+' boʻyicha Zayd ibn Sobit r.a. usuli qoʻllandi.')}
+if(spouseKey==='husband'&&(M||gms.length)&&mN>=2&&C('fb')>0&&!desc&&!F&&!GF&&!res.n)notes.push(jum?'«Mushtaraka»: Hanafiy va Hanbaliy mazhabida tugʻishgan aka-ukalar bu yerda mahrum boʻlar edi.':'«Mushtaraka» (Himoriya): '+MZ[mz]+' mazhabida tugʻishgan aka-ukalar mahrum. Shofiʼiy va Molikiy mazhabida ular onasi bir birodarlar bilan 1/3 da sherik boʻladi.');
+if(mode==='radd'&&spouseKey)notes.push('Turmush oʻrtogʻiga radd qilinmasligi — toʻrt mazhab ittifoqi.');
+if(C('pgm')&&F&&!M&&mz!=='hanbali')notes.push('Hanbaliy mazhabida otaning onasi ota tirik boʻlsa ham 1/6 oladi.');
+const rows=[];
+HEIRS.forEach(x=>{const k=x.k;if(!C(k))return;
+ if(excl[k]&&!fin[k]){rows.push({k,l:x.l,c:C(k),ex:excl[k],s:SRC.hajb});return}
+ const f=fin[k]||ZERO;rows.push({k,l:x.l,c:C(k),f,per:f.div(fr(C(k),1)),w:why[k]||'',s:src[k]||'',type:typ[k]||(asabaKeys.includes(k)?(fard[k]?'Farz + asaba':'Asaba'):'Farz')})});
+if(arh)ARH.forEach(x=>{const c=(h.arh[x.k]|0);if(!c)return;const f=arh.out[x.k]?arhamShare.mul(arh.out[x.k]):null;
+ if(f&&f.n)rows.push({k:'a_'+x.k,l:x.l,c,f,per:f.div(fr(c,1)),w:'Zavil-arhom',s:arh.m,type:'Zavil-arhom'});else rows.push({k:'a_'+x.k,l:x.l,c,ex:'Zavil-arhom ichida yaqinrogʻi bor',s:arh.m})});
+if(baytShare.n)rows.push({k:'bayt',l:'Bayt ul-mol',c:1,f:baytShare,per:baytShare,w:'Merosxoʻr yoʻq',s:'',type:'—'});
+let base=1;rows.forEach(r=>{if(r.per)base=lcm(base,r.per.d)});
+return{rows,mode,asl,S,base,steps,notes,mz,sum:rows.reduce((a,r)=>r.f?a.add(r.f):a,ZERO)}}
+// ---- uncertain heir: fetus (homila), missing (mafqud), hermaphrodite (xunso)
+const REL={child:['son','dau','farzandi'],sonchild:['ss','sd','oʻgʻlining farzandi'],full:['fb','fs','tugʻishgan birodari'],pat:['pb','ps','otasi bir birodari'],mat:['mb','ms','onasi bir birodari']};
+function scen(u,mz){const[mk,fk]=REL[u.rel]||REL.child;
+ if(u.type==='xunso')return[{l:'Erkak deb',a:{[mk]:1},who:mk},{l:'Ayol deb',a:{[fk]:1},who:fk}];
+ if(u.type==='mafqud')return[{l:'Vafot etgan deb',a:{}},{l:'Tirik deb',a:{[u.key]:1},who:u.key}];
+ const L=[[0,0],[1,0],[0,1]];
+ if(mz==='hanbali')L.push([2,0],[0,2],[1,1]);
+ if(mz==='shafii'||mz==='maliki')for(let m=0;m<=4;m++)for(let f=0;f<=4-m;f++)if(m+f>1)L.push([m,f]);
+ return L.map(([m,f])=>({l:m+f?[m&&m+' oʻgʻil',f&&f+' qiz'].filter(Boolean).join(' + ')+(u.rel!=='child'?' ('+REL[u.rel][2]+')':''):'Tirik tugʻilmasa',a:{[mk]:m,[fk]:f},m,f,mk,fk}))}
+function calcU(h){const u=h.unc;if(!u||!u.type||u.type==='none'||(u.type==='mafqud'&&!u.key))return calc(h);
+ const mz=h.mz||'hanafi',S=scen(u,mz);
+ const R=S.map(s=>{const hh=Object.assign({},h);Object.keys(s.a).forEach(k=>hh[k]=(hh[k]|0)+s.a[k]);return calc(hh)});
+ const base=calc(h);const keys=HEIRS.filter(x=>(h[x.k]|0)>0&&!(x.sex&&x.sex!==h.sex)).map(x=>x.k);
+ const per=(r,k,extra)=>{const row=r.rows.find(x=>x.k===k);if(!row||!row.f)return ZERO;return row.f.div(fr(row.c,1))};
+ const arhK=base.rows.filter(x=>x.k.startsWith('a_')).map(x=>x.k);
+ const all=keys.concat(arhK);
+ let use,special=null,steps=[],notes=[...base.notes];
+ const tbl=S.map((s,i)=>({l:s.l,mode:R[i].mode,v:Object.fromEntries(R[i].rows.filter(x=>x.f).map(x=>[x.k,x.f]))}));
+ const minPer=k=>R.reduce((a,r)=>{const p=per(r,k);return a===null||p.cmp(a)<0?p:a},null);
+ const cntK=k=>{const row=base.rows.find(x=>x.k===k);return row?row.c:(h[k]|0)};
+ let rows=[];
+ const mk=(k,f,w,s,t)=>{const b=base.rows.find(x=>x.k===k)||R.map(r=>r.rows.find(x=>x.k===k)).find(Boolean);const c=cntK(k);
+  return f&&f.n?{k,l:b.l,c,f,per:f.div(fr(c,1)),w,s,type:t}:{k,l:b.l,c,ex:w||'Barcha ehtimollarning birida mahrum — hozircha ulush berilmaydi',s:''}};
+ if(u.type==='xunso'&&mz==='hanafi'){
+  const xs=R.map((r,i)=>per(r,S[i].who));const pick=xs[0].cmp(xs[1])<=0?0:1;const r=R[pick];
+  rows=r.rows.map(x=>Object.assign({},x));const xr=rows.find(x=>x.k===S[pick].who);
+  if(xr){if(xr.c>1){xr.c-=1;xr.f=xr.f.sub(xs[pick]);xr.per=xr.f.div(fr(xr.c,1))}else rows.splice(rows.indexOf(xr),1)}
+  special={k:'xunso',l:'Xunso',c:1,f:xs[pick],per:xs[pick],w:'Abu Hanifa: xunsoga ikki holatdan kamrogʻi — '+S[pick].l.toLowerCase()+' hisoblanadi',s:'as-Sirojiyya, «Xunso» bobi',type:'Xunso'};
+  steps.push({t:'Xunso (Hanafiy)',d:'Erkak deb: '+xs[0].s()+', ayol deb: '+xs[1].s()+'. Xunsoga kamrogʻi beriladi va qolganlar shu holat boʻyicha oladi.',s:special.s})}
+ else if(u.type==='xunso'&&(mz==='maliki'||mz==='hanbali')){
+  const avg=k=>per(R[0],k).add(per(R[1],k)).div(fr(2,1));
+  rows=all.map(k=>{const c=cntK(k);return mk(k,avg(k).mul(fr(c,1)),'Ikki holat (erkak/ayol) ulushlarining oʻrtachasi','Ibn Qudoma, al-Mugʻniy, «Xunso» bobi','Oʻrtacha')});
+  const xf=per(R[0],S[0].who).add(per(R[1],S[1].who)).div(fr(2,1));
+  special={k:'xunso',l:'Xunso',c:1,f:xf,per:xf,w:'Erkak va ayol ulushining yarmi yigʻindisi',s:mz==='maliki'?'Molikiy: Ibn Abbos r.a. qavli':'Hanbaliy: holati aniqlanishidan umid boʻlmasa',type:'Xunso'};
+  steps.push({t:'Xunso ('+MZ[mz]+')',d:'Har bir merosxoʻrga ikki holatdagi ulushining oʻrtachasi beriladi.'+(mz==='hanbali'?' Agar holati aniqlanishidan umid boʻlsa (balogʻatdan oldin), Hanbaliy mazhabida ham Shofiʼiy kabi eng kamini berib, qolgani toʻxtatiladi.':''),s:special.s})}
+ else{
+  rows=all.map(k=>{const c=cntK(k);const m=minPer(k);return mk(k,m.mul(fr(c,1)),'Barcha ehtimollardagi eng kam ulush beriladi','Ehtiyot qoidasi: '+(u.type==='homila'?'homila':u.type==='mafqud'?'mafqud':'xunso')+' bobi','Eng kam (vaqtincha)')});
+  let given=rows.reduce((a,r)=>r.f?a.add(r.f):a,ZERO);
+  if(u.type==='xunso'){const xm=R.reduce((a,r,i)=>{const p=per(r,S[i].who);return a===null||p.cmp(a)<0?p:a},null);if(xm.n){rows.push({k:'xunso',l:'Xunso',c:1,f:xm,per:xm,w:'Ikki holatdan kamrogʻi',s:'Shofiʼiy: an-Navaviy, Minhoj',type:'Xunso'});given=given.add(xm)}}
+  const rest=ONE.sub(given);
+  const L={homila:'Homila uchun zaxira (mavquf)',mafqud:'Bedarak yoʻqolgan uchun zaxira (mavquf)',xunso:'Toʻxtatilgan qism (mavquf)'}[u.type];
+  if(rest.n)special={k:'reserve',l:L,c:1,f:rest,per:rest,w:u.type==='homila'?'Tugʻilgach haqiqiy holat boʻyicha qayta hisoblanadi; ortgani boshqalarga qaytariladi':u.type==='mafqud'?'Uning taqdiri aniqlangach (yoki qozi vafotiga hukm qilgach) qayta hisoblanadi':'Holati aniqlangach taqsimlanadi',s:'',type:'Mavquf'};
+  steps.push({t:{homila:'Homila',mafqud:'Bedarak yoʻqolgan (mafqud)',xunso:'Xunso ('+MZ[mz]+')'}[u.type],d:S.length+' ta ehtimol hisoblandi. Har bir merosxoʻrga ularning eng kami beriladi'+(rest.n?', qolgan '+rest.s()+' qism toʻxtatiladi':'')+'.',s:''})}
+ if(u.type==='homila')notes.push({hanafi:'Hanafiy (Abu Yusuf qavli, fatvo shunga): homila uchun bitta oʻgʻil yoki bitta qiz ulushidan koʻprogʻi zaxiralanadi.',hanbali:'Hanbaliy: homila uchun ikki oʻgʻil yoki ikki qiz ulushidan koʻprogʻi zaxiralanadi.',shafii:'Shofiʼiy: homila soni chegaralanmagan; bu yerda 4 tagacha ehtimol hisoblandi, ulushi oʻzgaradiganlarga eng kami beriladi.',maliki:'Molikiy: afzali — tugʻilguncha taqsimotni kechiktirish. Zarurat boʻlsa, bu yerdagi kabi eng kam ulushlar beriladi (4 tagacha ehtimol).'}[mz]);
+ if(u.type==='mafqud')notes.push({hanafi:'Hanafiy: mafqud tengdoshlari vafot etguncha (zohir rivoyat), keyingi fatvoda — qozi belgilagan muddat (koʻpincha 90 yosh) kutiladi.',shafii:'Shofiʼiy: qozi ijtihodi bilan vafotiga hukm qilinguncha kutiladi.',maliki:'Molikiy: halokat ehtimoli yuqori holatda 4 yil (Umar r.a. hukmi), boshqa holatda 70–80 yoshgacha.',hanbali:'Hanbaliy: halokat ehtimoli yuqori boʻlsa 4 yil, aks holda 90 yoshgacha kutiladi.'}[mz]);
+ rows=rows.filter(Boolean);if(special)rows.push(special);
+ let bb=1;rows.forEach(r=>{if(r.per)bb=lcm(bb,r.per.d)});
+ return{rows,mode:base.mode,unc:u.type,asl:base.asl,base:bb,steps:base.steps.concat(steps),notes,mz,tbl,sum:rows.reduce((a,r)=>r.f?a.add(r.f):a,ZERO)}}
+// ---- munosaxa & those who died together
+function calcM(hA,m,distA){
+ const out=[],steps=[],notes=[];const mz=hA.mz||'hanafi';const k=m.key;
+ const hB=Object.assign({},m.hB,{mz});
+ const A=calc(hA);const rowB=A.rows.find(x=>x.k===k);
+ const push=(src,r,amt,skip)=>r.rows.forEach(x=>{if(x.k===skip)return;if(x.f&&x.f.n)out.push({src,l:x.l,c:x.c,per:amt*x.per.val(),f:x.f});else if(x.ex)out.push({src,l:x.l,c:x.c,ex:x.ex})});
+ if(!m.gharqa){
+  if(!rowB||!rowB.f){notes.push('Tanlangan merosxoʻr 1-marhumdan meros olmaydi (mahrum), shuning uchun munosaxa yoʻq.');push('1-marhumdan',A,distA);return{out,steps,notes,A}}
+  const shB=rowB.per;const B=calc(hB);
+  A.rows.forEach(x=>{if(x.f&&x.f.n){if(x.k===k){if(x.c>1)out.push({src:'1-marhumdan',l:x.l,c:x.c-1,per:distA*x.per.val(),f:x.per.mul(fr(x.c-1,1))})}else out.push({src:'1-marhumdan',l:x.l,c:x.c,per:distA*x.per.val(),f:x.f})}});
+  const tot=distA*shB.val()+(+m.estateB||0);
+  push('2-marhumdan',B,tot);
+  steps.push({t:'1-marhum taqsimoti',d:'2-marhum ('+LBL[k]+') ulushi: '+shB.s()+' = '+fmtN(distA*shB.val())});
+  steps.push({t:'2-marhumning merosi',d:'Uning 1-marhumdan olgan ulushi'+(+m.estateB?' va oʻz mol-mulki ('+fmtN(+m.estateB)+')':'')+' = '+fmtN(tot)+' — uning oʻz merosxoʻrlariga boʻlinadi. Har bir merosxoʻr ulushi 1-marhum molida: '+B.rows.filter(x=>x.f&&x.f.n).map(x=>x.l+' '+shB.mul(x.f).s()).join(', ')+'.',s:'Munosaxa — as-Sirojiyya, «Munosaxa» bobi'});
+  return{out,steps,notes,A,B,shB,bTot:tot}}
+ const hA2=Object.assign({},hA,{[k]:Math.max(0,(hA[k]|0)-1)});
+ if(mz!=='hanbali'){const A2=calc(hA2),B=calc(hB);push('1-marhumdan',A2,distA);push('2-marhumdan',B,+m.estateB||0);
+  steps.push({t:'Birga halok boʻlganlar ('+MZ[mz]+')',d:'Kim oldin vafot etgani nomaʼlum boʻlgani uchun ular bir-biridan meros olmaydi: har birining moli faqat tirik merosxoʻrlariga boʻlinadi.',s:'Zayd ibn Sobit r.a. hukmi (Yamoma va Harra halokatlari); jumhur'});
+  return{out,steps,notes,A:A2,B,bTot:+m.estateB||0}}
+ const rev=m.rev;const A1=calc(hA);const sB=(A1.rows.find(x=>x.k===k)||{}).per||ZERO;
+ const B0=calc(hB);const hB2=Object.assign({},hB,{[rev]:(hB[rev]|0)+1});const B1=calc(hB2);const sA=rev?((B1.rows.find(x=>x.k===rev)||{}).per||ZERO):ZERO;
+ const A2=calc(hA2);const EB=+m.estateB||0;
+ A1.rows.forEach(x=>{if(x.f&&x.f.n){if(x.k===k){if(x.c>1)out.push({src:'1-marhumdan',l:x.l,c:x.c-1,per:distA*x.per.val(),f:x.per.mul(fr(x.c-1,1))})}else out.push({src:'1-marhumdan',l:x.l,c:x.c,per:distA*x.per.val(),f:x.f})}});
+ push('1-marhumning 2-marhumga tushgan ulushidan',B0,distA*sB.val());
+ B1.rows.forEach(x=>{if(x.k===rev)return;if(x.f&&x.f.n)out.push({src:'2-marhumdan',l:x.l,c:x.c,per:EB*x.per.val(),f:x.f})});
+ push('2-marhumning 1-marhumga tushgan ulushidan',A2,EB*sA.val());
+ steps.push({t:'Birga halok boʻlganlar (Hanbaliy)',d:'Har biri ikkinchisining asl molidan (meros orqali kelganidan emas) meros oladi: 2-marhumga 1-marhumdan '+sB.s()+', 1-marhumga 2-marhumdan '+sA.s()+'. Bu ulushlar har birining tirik merosxoʻrlariga oʻtadi.',s:'Ali va Umar r.a. qavli; Ibn Qudoma, al-Mugʻniy, «Gʻarqo» bobi'});
+ notes.push('Hanbaliy mazhabida bu usul merosxoʻrlar vafot tartibi haqida oʻzaro daʼvo qilmasa qoʻllanadi; daʼvo boʻlsa — jumhur kabi bir-biridan meros olmaydi.');
+ if(!rev)notes.push('1-marhumning 2-marhumga nisbatan kimligini tanlang — aks holda teskari ulush hisoblanmaydi.');
+ return{out,steps,notes,A:A1,B:B0,bTot:distA*sB.val()}}
+const fmtN=x=>(Math.round(x*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const COLORS=['#1d3a9e','#12a5a5','#f0b429','#d1495b','#5b8def','#7a5195','#2e9e5b','#ef8a3c','#3d5a80','#c06c84'];
+const PRESETS=[
+['Oddiy oila',{sex:'m',wives:1,son:2,dau:1,mother:1}],
+['Minbariya (avl)',{sex:'m',wives:1,dau:2,father:1,mother:1}],
+['Umariya',{sex:'f',husband:1,father:1,mother:1}],
+['Ibn Masʼud masalasi',{sex:'m',dau:1,sd:1,fs:1}],
+['Radd',{sex:'m',wives:1,mother:1,dau:1}],
+['Mushtaraka',{sex:'f',husband:1,mother:1,mb:2,fb:1,mz:'shafii'}],
+['Akdariya',{sex:'f',husband:1,mother:1,gf:1,fs:1,mz:'shafii'}],
+['Bobo va aka-ukalar',{sex:'m',wives:1,gf:1,fb:2,mz:'hanbali'}],
+['Homila',{sex:'m',wives:1,mother:1,son:1,unc_type:'homila',unc_rel:'child'}],
+['Xunso',{sex:'m',son:1,dau:1,unc_type:'xunso',unc_rel:'child'}],
+['Zavil-arhom',{sex:'m',wives:1,a_dsn:1,a_dsd:2,a_xola:1}],
+['Munosaxa',{sex:'m',wives:1,son:2,dau:1,mun_on:true,mun_key:'son',b_mother:1,b_fb:1,b_fs:1}]];
+const APPS=[
+['Faroiz (Hilol Nashr)','iOS ilovasi, oʻzbek tilida (lotin va kirill). Merosni hisoblaydi.','Olingan andoza: oʻzbekcha faroiz atamalari, oddiy kiritish.'],
+['Faraid – Inheritance Calculator','iOS, toʻrt mazhab (Hanafiy, Shofiʼiy, Molikiy, Hanbaliy), doiraviy diagramma va har natija uchun dalil.','Olingan andoza: mazhab tanlash, har ulush yonida dalil, rangli diagramma.'],
+['iFaraid Calculator','iOS, shajara (oila daraxti) orqali qarindosh qoʻshish, masalalarni saqlash; Malayziya shofiʼiy amaliyoti.','Olingan andoza: kiritilganlarni saqlab qolish.'],
+['Qistas','Mac dasturi: ulushlarni butun son va foizda, izoh bilan beradi.','Olingan andoza: «masala asli» va har kishiga butun sonli ulush.'],
+['Sharia Wiz','Veb-kalkulyator: farz ulushlar, asaba tartibi, radd va avl.','Olingan andoza: hisob yoʻlini bosqichma-bosqich koʻrsatish.'],
+['e-Faraid / K-Faraid (MAIS, Malayziya)','Rasmiy diniy kengash tizimi: merosxoʻrlar soni va qarindoshligi boʻyicha taqsimot.','Olingan andoza: tarika → qarz → vasiyat → meros ketma-ketligi.']];
+const REF=[
+['Er','1/2 yoki 1/4','Farzand yoʻq — 1/2; farzand bor — 1/4','Niso 12'],
+['Xotin(lar)','1/4 yoki 1/8','Farzand yoʻq — 1/4; bor — 1/8; bir nechtasi teng boʻladi','Niso 12'],
+['Ota','1/6, asaba yoki 1/6 + asaba','Oʻgʻil farzand bor — 1/6; faqat qiz bor — 1/6+qoldiq; farzand yoʻq — asaba','Niso 11; Buxoriy 6732'],
+['Ona','1/3, 1/6 yoki qoldiqning 1/3','Farzand yoki 2+ birodar bor — 1/6; er/xotin + ota bilan — qoldiqning 1/3','Niso 11; Umar r.a. hukmi'],
+['Bobo','Ota kabi','Ota yoʻq boʻlsa; aka-ukalar bilan — mazhablar farqi (pastda)','Ijmoʻ; Abu Bakr va Zayd r.a.'],
+['Buvi(lar)','1/6','Ona yoʻq boʻlsa; ikki buvi sherik; otaning onasini ota mahrum qiladi (Hanbaliydan boshqa)','Abu Dovud 2894'],
+['Qiz','1/2, 2/3 yoki asaba','Yolgʻiz — 1/2; 2+ — 2/3; oʻgʻil bilan — 2:1 asaba','Niso 11'],
+['Oʻgʻilning qizi','1/2, 2/3, 1/6 yoki asaba','Qiz yoʻq — qiz kabi; bitta qiz bilan — 1/6; 2+ qiz bilan — mahrum (nevara oʻgʻil boʻlmasa)','Niso 11; Buxoriy 6736'],
+['Tugʻishgan opa-singil','1/2, 2/3 yoki asaba','Farzand, ota, bobo yoʻq: yolgʻiz — 1/2; 2+ — 2/3; qizlar bilan — asaba','Niso 176; Buxoriy 6736'],
+['Otasi bir opa-singil','1/2, 2/3, 1/6 yoki asaba','Bitta tugʻishgan opa-singil bilan — 1/6','Niso 176; ijmoʻ'],
+['Onasi bir birodar','1/6 yoki 1/3','Farzand, ota, bobo yoʻq: yolgʻiz — 1/6; 2+ — 1/3, erkak-ayol teng','Niso 12']];
+const MZT=[
+['Bobo va aka-uka/opa-singillar','Bobo ularni mahrum qiladi (Abu Hanifa; Abu Bakr r.a.)','Muqosama — Zayd r.a. usuli','Muqosama; «Molikiya» masalasida bobo 1/3','Muqosama — Zayd r.a. usuli'],
+['Akdariya (er, ona, bobo, opa-singil)','Opa-singil mahrum','Er 9, ona 6, bobo 8, opa-singil 4 (27 dan)','Shofiʼiy kabi','Shofiʼiy kabi'],
+['Mushtaraka (er, ona, 2+ onasi bir, tugʻishgan aka-uka)','Tugʻishgan aka-uka mahrum','1/3 da hammasi teng sherik','Shofiʼiy kabi','Hanafiy kabi'],
+['Ota tirik boʻlsa, otaning onasi','Mahrum','Mahrum','Mahrum','1/6 oladi'],
+['Ortgan qism (radd)','Radd (turmush oʻrtogʻidan boshqaga)','Asli: bayt ul-mol; mutaaxxirlar: radd','Asli: bayt ul-mol; mutaaxxirlar: radd','Radd'],
+['Zavil-arhom','Sinflar tartibi (ahl al-qaroba)','Tanzil (mutaaxxirlar)','Tanzil (mutaaxxirlar)','Tanzil'],
+['Homila uchun zaxira','1 oʻgʻil yoki 1 qizdan koʻprogʻi','Son chegarasiz — eng ehtiyotli','Afzali kutish; aks holda Shofiʼiy kabi','2 oʻgʻil yoki 2 qizdan koʻprogʻi'],
+['Xunso','Ikki holatdan kamrogʻi','Hammaga eng kami, qolgani toʻxtatiladi','Ikki holat oʻrtachasi','Umid boʻlmasa — oʻrtacha'],
+['Birga halok boʻlganlar','Bir-biridan meros olmaydi','Bir-biridan meros olmaydi','Bir-biridan meros olmaydi','Asl molidan bir-biridan oladi']];
+const ASABA=['Oʻgʻil (qizlar bilan 2:1)','Oʻgʻilning oʻgʻli (oʻgʻilning qizlari bilan)','Ota','Bobo','Tugʻishgan aka-uka (opa-singillar bilan); yoki qizlar bilan boʻlgan tugʻishgan opa-singil','Otasi bir aka-uka; yoki qizlar bilan boʻlgan otasi bir opa-singil','Tugʻishgan aka-ukaning oʻgʻli','Otasi bir aka-ukaning oʻgʻli','Tugʻishgan amaki','Otasi bir amaki','Tugʻishgan amakining oʻgʻli','Otasi bir amakining oʻgʻli'];
+const HINT={homila:'Homila tirik tugʻilsa merosxoʻr boʻladi. Ehtimolli holatlar hisoblanib, har kimga eng kam ulushi beriladi, qolgani tugʻilguncha saqlanadi.',mafqud:'Yuqorida bedarak yoʻqolgan kishini sanamang — u shu yerda tanlanadi. Tirik va vafot etgan holatlar hisoblanadi.',xunso:'Yuqorida xunsoni sanamang. Erkak va ayol holatlari hisoblanib, mazhab qoidasi boʻyicha birlashtiriladi.'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>(Math.round(x*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const money=x=>{const c=esc(st.cur||'');return fmt(x)+' '+c+(st.usd_on&&st.usd_rate>0?' <span class="usd">≈ $'+fmt(x/st.usd_rate)+'</span>':'')};
+const pct=x=>(Math.round(x*10000)/100).toLocaleString('ru-RU')+'%';
+const MKEYS=['estate','funeral','debt','will','mun_estate','usd_rate'];
+const SEL=['unc_type','unc_rel','unc_key','mun_key','mun_rev'];
+let st={};
+function blank(){const o={sex:'m',mz:'hanafi',estate:120000000,cur:'soʻm',funeral:0,debt:0,will:0,unc_type:'none',unc_rel:'child',unc_key:'son',mun_on:false,mun_mode:'m',mun_key:'son',mun_rev:'father',mun_estate:0,b_sex:'m',usd_on:false,usd_rate:12000,usd_man:false};
+ HEIRS.forEach(x=>{o[x.k]=0;o['b_'+x.k]=0});ARH.forEach(x=>o['a_'+x.k]=0);return o}
+const DEF=Object.assign(blank(),{funeral:2000000,debt:8000000,wives:1,son:2,dau:1,mother:1});
+const row=(id,l,max,sex)=>`<div class="hr" data-id="${id}" ${sex?`data-sex="${sex}"`:''}><span>${l}</span><div class="step"><button type="button" data-d="-1" data-t="${id}" aria-label="${l}: kamaytirish">−</button><input type="number" id="${id}" min="0" max="${max}" inputmode="numeric" aria-label="${l} soni"><button type="button" data-d="1" data-t="${id}" aria-label="${l}: koʻpaytirish">+</button></div></div>`;
+const grid=(pre,open)=>[...new Set(HEIRS.map(x=>x.grp))].map((g,i)=>`<details class="grp" ${i<open?'open':''}><summary>${g}</summary>${HEIRS.filter(x=>x.grp===g).map(x=>row(pre+x.k,x.l,x.max,x.sex)).join('')}</details>`).join('');
+$('heirs').innerHTML=grid('h-',3);$('bheirs').innerHTML=grid('b-',2);
+$('arhs').innerHTML=ARH.map(x=>row('a-'+x.k,x.l,30)).join('');
+const opts=(list)=>list.map(x=>`<option value="${x.k}">${x.l}</option>`).join('');
+$('unc-key').innerHTML=opts(HEIRS);$('mun-key').innerHTML=opts(HEIRS);$('mun-rev').innerHTML=opts(HEIRS.filter(x=>['husband','wives','father','mother','gf','pgm','mgm','son','dau','ss','sd','fb','fs','pb','ps','mb','ms'].includes(x.k)));
+$('presets').innerHTML='<span class="ex" style="width:100%">Namuna masalalar:</span>'+PRESETS.map((p,i)=>`<button type="button" class="btn" data-p="${i}">${p[0]}</button>`).join('');
+$('apps').innerHTML=APPS.map(a=>`<article><h3>${a[0]}</h3><p>${a[1]}</p><p class="took">${a[2]}</p></article>`).join('');
+$('ref').innerHTML=REF.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+$('mzt').innerHTML=MZT.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('');
+$('asabalist').innerHTML=ASABA.map(a=>`<li>${a}</li>`).join('');
+const fid=k=>k.replace('_','-');
+function toForm(){$('sex-'+st.sex).checked=true;$('bsex-'+st.b_sex).checked=true;$('munm-'+st.mun_mode).checked=true;
+ MKEYS.forEach(k=>$(fid(k)).value=fmtIn(String(st[k]||0).replace('.',',')));$('cur').value=st.cur;$('mun-on').checked=!!st.mun_on;$('usd-on').checked=!!st.usd_on;
+ SEL.forEach(k=>$(fid(k)).value=st[k]);
+ HEIRS.forEach(x=>{$('h-'+x.k).value=st[x.k]||0;$('b-'+x.k).value=st['b_'+x.k]||0});ARH.forEach(x=>$('a-'+x.k).value=st['a_'+x.k]||0);
+ if(st.unc_type!=='none')$('d-unc').open=true;if(st.mun_on)$('d-mun').open=true;if(ARH.some(x=>st['a_'+x.k]))$('d-arh').open=true;vis()}
+function vis(){document.querySelectorAll('#heirs .hr[data-sex]').forEach(e=>e.hidden=e.dataset.sex!==st.sex);
+ document.querySelectorAll('#bheirs .hr[data-sex]').forEach(e=>e.hidden=e.dataset.sex!==st.b_sex);
+ $('l-rel').hidden=!(st.unc_type==='homila'||st.unc_type==='xunso');$('l-key').hidden=st.unc_type!=='mafqud';
+ $('unc-hint').textContent=HINT[st.unc_type]||'';$('mun-box').hidden=!st.mun_on;$('usd-box').hidden=!st.usd_on;$('usd-src').textContent=st.usd_src||'Taxminiy kurs — Markaziy bankning kunlik kursini kiriting.';$('l-rev').hidden=!(st.mun_mode==='g'&&st.mz==='hanbali');
+ document.querySelectorAll('.hr').forEach(e=>e.classList.toggle('on',(+$(e.dataset.id).value)>0))}
+function save(){try{localStorage.setItem('meros-v2',JSON.stringify(st))}catch(e){}}
+const num=i=>Math.max(0,parseFloat($(i).value.replace(/[\s\u00a0\u202f]/g,'').replace(',','.'))||0),cnt=(i,m)=>Math.min(m,Math.max(0,parseInt($(i).value)||0));
+function read(){st.sex=$('sex-f').checked?'f':'m';st.b_sex=$('bsex-f').checked?'f':'m';st.mun_mode=$('munm-g').checked?'g':'m';
+ MKEYS.forEach(k=>st[k]=num(fid(k)));st.cur=$('cur').value;st.mun_on=$('mun-on').checked;st.usd_on=$('usd-on').checked;SEL.forEach(k=>st[k]=$(fid(k)).value);
+ HEIRS.forEach(x=>{st[x.k]=cnt('h-'+x.k,x.max);st['b_'+x.k]=cnt('b-'+x.k,x.max)});ARH.forEach(x=>st['a_'+x.k]=cnt('a-'+x.k,30))}
+function input(mz){const h={sex:st.sex,mz:mz||st.mz,arh:{}};HEIRS.forEach(x=>h[x.k]=st[x.k]);ARH.forEach(x=>h.arh[x.k]=st['a_'+x.k]);
+ if(st.unc_type!=='none'&&!st.mun_on)h.unc={type:st.unc_type,rel:st.unc_rel,key:st.unc_key};return h}
+function bars(rows,dist,cur){const live=rows.filter(x=>x.f&&x.f.n>0);
+ return[`<div class="strip">${live.map((x,i)=>`<i style="width:${x.f.val()*100}%;background:${COLORS[i%COLORS.length]}" title="${esc(x.l)}"></i>`).join('')}</div>`,
+ `<div class="rows">${live.map((x,i)=>`<div class="row"><div class="t"><b>${esc(x.l)}${x.c>1?' × '+x.c:''}</b><span><b>${x.f.s()}</b> · ${pct(x.f.val())} · ${money(dist*x.f.val())}</span></div><div class="bar"><i style="width:${x.f.val()*100}%;background:${COLORS[i%COLORS.length]}"></i></div><div class="w">${esc(x.type)}: ${esc(x.w)}</div>${x.s?`<div class="s">Dalil: ${esc(x.s)}</div>`:''}</div>`).join('')||'<p class="ex">Chap tomonda kamida bitta merosxoʻrni belgilang yoki namuna masalani tanlang.</p>'}</div>`].join('')}
+const exList=rows=>{const ex=rows.filter(x=>x.ex);return ex.length?`<h3 style="margin-top:20px">Mahrum yoki toʻxtatilganlar</h3><ul class="ex">${ex.map(x=>`<li><b>${esc(x.l)}</b> — ${esc(x.ex)}</li>`).join('')}</ul>`:''};
+const MODE={normal:'Oddiy',awl:'Avl',radd:'Radd',arham:'Zavil-arhom',raddSpouse:'Radd (turmush oʻrtogʻiga)',bayt:'Bayt ul-mol'};
+function render(){vis();const cur=esc(st.cur||'');
+ const net=Math.max(0,st.estate-st.funeral-st.debt),cap=net/3,will=Math.min(st.will,cap),dist=net-will;
+ const n=[];if(st.will>cap)n.push('Vasiyat qolgan molning 1/3 qismidan ('+fmt(cap)+' '+st.cur+') oshdi — faqat 1/3 hisobga olindi. Ortiqchasi merosxoʻrlarning roziligi bilan ijro etiladi (Buxoriy 2742).');
+ if(st.funeral+st.debt>st.estate)n.push('Qarz va dafn xarajatlari meros miqdoridan oshdi — merosxoʻrlarga hech narsa qolmaydi.');
+ if(st.mun_on&&st.unc_type!=='none')n.push('Munosaxa yoqilganda maxsus holat (homila/mafqud/xunso) hisobga olinmaydi — ularni alohida hisoblang.');
+ const pre={t:'Mol-mulkdan haqlarni ayirish',d:`${fmt(st.estate)} − dafn ${fmt(st.funeral)} − qarz ${fmt(st.debt)} − vasiyat ${fmt(will)} = ${fmt(dist)} ${st.cur}`,s:'Niso 11–12; Termiziy 2094'};
+ let steps,txt=['Meros taqsimoti — '+MZ[st.mz]+' mazhabi','Marhum: '+(st.sex==='m'?'erkak':'ayol'),'Taqsimlanadigan meros: '+fmt(dist)+' '+st.cur,''];
+ if(st.mun_on){const hB={sex:st.b_sex};HEIRS.forEach(x=>hB[x.k]=st['b_'+x.k]);
+  const r=calcM(input(),{key:st.mun_key,hB,estateB:st.mun_estate,gharqa:st.mun_mode==='g',rev:st.mun_rev},dist);
+  $('o-title').textContent=st.mun_mode==='g'?'Birga halok boʻlganlar':'Munosaxa natijasi';
+  const tot=r.out.reduce((a,x)=>a+(x.per!=null?x.per*x.c:0),0);
+  $('figs').innerHTML=`<div><small>1-marhum merosi</small><b>${money(dist)}</b></div><div><small>2-marhumning oʻz moli</small><b>${money(st.mun_estate)}</b></div><div><small>Mazhab</small><b>${MZ[st.mz]}</b></div>`;
+  $('rows').innerHTML='<h3>1-marhum taqsimoti</h3>'+bars(r.A.rows,dist,cur)+(r.B?'<h3>2-marhumning merosxoʻrlari</h3>'+bars(r.B.rows,r.bTot||0,cur):'');
+  const live=r.out.filter(x=>x.per!=null&&x.per>0);
+  $('tbl').innerHTML=`<h3>Yakuniy taqsimot</h3><div class="scroll"><table class="stack"><thead><tr><th>Merosxoʻr</th><th>Qayerdan</th><th>Soni</th><th>Har biriga summa</th></tr></thead><tbody>${live.map(x=>`<tr><td>${esc(x.l)}</td><td>${esc(x.src)}</td><td class="n">${x.c}</td><td class="n">${money(x.per)}</td></tr>`).join('')}<tr><td><b>Jami</b></td><td></td><td></td><td class="n"><b>${money(tot)}</b></td></tr></tbody></table></div><p class="ex">Bir kishi ikki marhumdan ham meros olsa (masalan, 1-marhumning xotini 2-marhumning onasi), uning summalarini qoʻshing.</p>`;
+  $('excl').innerHTML=exList(r.out.filter(x=>x.ex).map(x=>({l:x.l+' ('+x.src+')',ex:x.ex})));
+  n.push(...(r.A.notes||[]),...r.notes);steps=[pre,...r.A.steps,...r.steps];$('cmp').innerHTML='';tabs(null);
+  txt.push(...live.map(x=>`${x.l} (${x.src})${x.c>1?' — '+x.c+' kishi, har biriga':':'} ${fmt(x.per)} ${st.cur}`))}
+ else{const r=calcU(input());const live=r.rows.filter(x=>x.f&&x.f.n>0);
+  $('o-title').textContent=live.length?'Natija':'Merosxoʻrlarni kiriting';
+  const mt=r.unc?{homila:'Homila',mafqud:'Mafqud',xunso:'Xunso'}[r.unc]+' · '+MODE[r.mode]:MODE[r.mode];
+  $('figs').innerHTML=`<div><small>Taqsimlanadigan meros</small><b>${money(dist)}</b></div><div><small>Masala asli (umumiy maxraj)</small><b>${r.base}</b></div><div><small>${MZ[st.mz]} · masala turi</small><b>${r.mode==='normal'&&!r.unc?mt:`<span class="badge">${mt}</span>`}</b></div>`;
+  $('rows').innerHTML=bars(r.rows,dist,cur);
+  $('tbl').innerHTML=(live.length?`<div class="scroll"><table class="stack"><thead><tr><th>Merosxoʻr</th><th>Soni</th><th>Har biriga ulush</th><th>Har biriga summa</th></tr></thead><tbody>${r.rows.filter(x=>x.f).map(x=>`<tr><td>${esc(x.l)}</td><td class="n">${x.c}</td><td class="n">${x.per.mul(fr(r.base,1)).s()}/${r.base} (${pct(x.per.val())})</td><td class="n">${money(dist*x.per.val())}</td></tr>`).join('')}</tbody></table></div>`:'')+
+   (r.tbl?`<h3 style="margin-top:20px">Ehtimollar (${r.tbl.length})</h3><div class="scroll"><table class="stack"><thead><tr><th>Holat</th><th>Taqsimot</th></tr></thead><tbody>${r.tbl.map(t=>`<tr><td>${esc(t.l)}</td><td>${Object.entries(t.v).map(([k,f])=>esc((HEIRS.find(x=>x.k===k)||ARH.find(x=>'a_'+x.k===k)||{l:k}).l)+' '+f.s()).join(', ')}</td></tr>`).join('')}</tbody></table></div>`:'');
+  $('excl').innerHTML=exList(r.rows);
+  n.push(...r.notes.filter(x=>typeof x==='string'));steps=[pre,...r.steps];
+  const all=Object.keys(MZ).map(m=>calcU(input(m)));const ks=[];all.forEach(a=>a.rows.forEach(x=>{if(!ks.find(k=>k.k===x.k))ks.push({k:x.k,l:x.l})}));
+  const cell=(a,k)=>{const x=a.rows.find(y=>y.k===k);return x&&x.f&&x.f.n?x.f.s():'—'};
+  const diff=ks.some(k=>new Set(all.map(a=>cell(a,k.k))).size>1);
+  tabs(all);$('cmp').innerHTML=live.length?(diff?`<h3 style="margin-top:20px">Toʻrt mazhabda solishtirish</h3><div class="scroll"><table class="stack"><thead><tr><th>Merosxoʻr</th>${Object.keys(MZ).map(m=>`<th class="${m===st.mz?'cur':''}">${MZ[m]}</th>`).join('')}</tr></thead><tbody>${ks.map(k=>`<tr><td>${esc(k.l)}</td>${all.map((a,i)=>`<td class="n ${Object.keys(MZ)[i]===st.mz?'cur':''}">${cell(a,k.k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="ex" style="margin-top:16px">Bu masalada toʻrt mazhab natijasi bir xil.</p>'):'';
+  if(st.usd_on&&st.usd_rate>0)txt.splice(3,0,'Dollarda: $'+fmt(dist/st.usd_rate)+' (1 $ = '+fmt(st.usd_rate)+' '+st.cur+')');
+  txt.push('Masala turi: '+mt,...r.rows.filter(x=>x.f).map(x=>`${x.l}${x.c>1?' ('+x.c+' kishi)':''}: ${x.f.s()} = ${fmt(dist*x.f.val())} ${st.cur}${x.c>1?'; har biriga '+fmt(dist*x.per.val()):''}${x.s?' — '+x.s:''}`),...r.rows.filter(x=>x.ex).map(x=>x.l+': mahrum — '+x.ex))}
+ $('notes').innerHTML=n.map(t=>`<div class="note">${esc(t)}</div>`).join('');
+ $('how').innerHTML=steps.map(s=>`<li><b>${esc(s.t)}.</b> ${esc(s.d)}${s.s?`<small>${esc(s.s)}</small>`:''}</li>`).join('');
+ st._txt=txt.join('\n');save();try{if(location.hash!=='#'+HASH[st.mz])history.replaceState(null,'','#'+HASH[st.mz])}catch(e){}}
+const HASH={hanafi:'hanafiy',shafii:'shofiiy',maliki:'molikiy',hanbali:'hanbaliy'};
+function tabs(all){const sig=a=>a?a.rows.map(x=>x.k+':'+(x.f?x.f.s():'-')).join('|'):'';const cur=all?all[Object.keys(MZ).indexOf(st.mz)]:null;
+ document.querySelectorAll('#mzbar button').forEach((b,i)=>{const m=b.dataset.m,on=m===st.mz;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
+  const d=all&&sig(all[i])!==sig(cur);b.classList.toggle('df',!!d);b.querySelector('small').textContent=!all?'':on?'tanlangan':d?'natija boshqacha':'bir xil'})}
+function setMz(m,focus){if(!MZ[m])return;st.mz=m;render();if(focus)$('mz-'+m).focus()}
+$('mzbar').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)setMz(b.dataset.m)});
+$('mzbar').addEventListener('keydown',e=>{const ks=Object.keys(MZ),i=ks.indexOf(st.mz);const j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?3:null;if(j===null)return;e.preventDefault();setMz(ks[(j+4)%4],true)});
+const fromHash=()=>{const m=Object.keys(HASH).find(k=>'#'+HASH[k]===location.hash);return m};
+addEventListener('hashchange',()=>{const m=fromHash();if(m&&m!==st.mz){st.mz=m;render()}});
+function fmtIn(v){v=v.replace(/[^\d.,]/g,'');const p=v.search(/[.,]/);let i=p<0?v:v.slice(0,p),d=p<0?null:v.slice(p+1).replace(/[.,]/g,'').slice(0,2);
+ i=i.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return i+(d===null?'':','+d)}
+function monFix(e){const v=e.value,c=e.selectionStart??v.length,k=v.slice(0,c).replace(/[^\d.,]/g,'').length,f=fmtIn(v);if(f===v)return;e.value=f;
+ let n=0,p=0;while(p<f.length&&n<k){if(/[\d.,]/.test(f[p]))n++;p++}try{e.setSelectionRange(p,p)}catch(x){}}
+function update(e){if(e&&e.target&&e.target.classList&&e.target.classList.contains('mon'))monFix(e.target);if(e&&e.target&&e.target.id==='usd-rate'){st.usd_man=true;st.usd_src='Kurs qoʻlda kiritilgan.'}read();render()}
+$('f').addEventListener('input',update);$('f').addEventListener('change',update);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){const i=$(b.dataset.t);i.value=Math.max(0,(parseInt(i.value)||0)+ +b.dataset.d);update()}
+ const p=e.target.closest('button[data-p]');if(p){st=Object.assign(blank(),{estate:st.estate||120000000,cur:st.cur||'soʻm',mz:st.mz,usd_on:st.usd_on,usd_rate:st.usd_rate,usd_man:st.usd_man,usd_src:st.usd_src},PRESETS[p.dataset.p][1]);toForm();render()}});
+$('reset').addEventListener('click',()=>{const u={usd_on:st.usd_on,usd_rate:st.usd_rate,usd_man:st.usd_man,usd_src:st.usd_src};st=Object.assign(blank(),u);toForm();render()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(st._txt||'');$('cmsg').textContent='Nusxalandi'}catch(e){$('cmsg').textContent='Nusxalab boʻlmadi'}});
+function start(d){let s=d&&d.st;if(!s){try{s=JSON.parse(localStorage.getItem('meros-v2'))}catch(e){}}
+ if(!s){try{const o=JSON.parse(localStorage.getItem('meros-v1'));if(o){delete o.arham;s=o}}catch(e){}}
+ st=Object.assign(blank(),s||DEF);const hm=fromHash();if(hm)st.mz=hm;toForm();render();liveRate()}
+async function liveRate(){if(st.usd_man)return;for(const u of['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json','https://latest.currency-api.pages.dev/v1/currencies/usd.json']){
+ try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();const v=+(j.usd&&j.usd.uzs);if(!(v>0))continue;if(st.usd_man)return;
+  st.usd_rate=Math.round(v*100)/100;st.usd_src='Avtomatik kurs, '+String(j.date||'').split('-').reverse().join('.')+' (ochiq valyuta API). Kerak boʻlsa oʻzgartiring.';$('usd-rate').value=fmtIn(String(st.usd_rate).replace('.',','));render();return}catch(e){}}}
+window.claude?.hot?.snapshot?.(()=>({st}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}</script>
+</body></html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meros taqsimoti</title>
+<meta name="claude:search" content="Islomiy meros (faroiz) kalkulyatori oʻzbek tilida: marhumning mol-mulki, qarz, vasiyat va merosxoʻrlarini kiritib, har kimning ulushini kasr, foiz va summada koʻrasiz. Toʻrt mazhab (Hanafiy, Shofiʼiy, Molikiy, Hanbaliy) tanlanadi va solishtiriladi; homila, bedarak yoʻqolgan, xunso, zavil-arhom, munosaxa va birga halok boʻlganlar hisoblanadi. Har bir ulush Qurʼon, hadis va ijmoʻ dalili bilan; koʻk-feruza Samarqand naqshlari uslubida.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;600&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1330);--ink:light-dark(#0f1a3d,#e9eefc);--mut:light-dark(#4c5a80,#a8b4d6);--lap:#1d3a9e;--lap2:light-dark(#1d3a9e,#0f1f5c);--tq:#12a5a5;--tqs:light-dark(#e3f6f6,#10324a);--sf:#f0b429;--card:light-dark(#f4f7ff,#121d45);--line:light-dark(#d9e0f2,#243263);--red:light-dark(#b4232a,#ff8a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+#out h3{margin-top:24px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--lap);color:#fff;position:relative;overflow:hidden}
+header .pat{position:absolute;inset:0;opacity:.22;pointer-events:none}
+header .in{position:relative}
+header p{max-width:62ch;font-size:17px;color:#dfe6ff;margin:0}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;margin-top:22px}
+nav a{color:#fff;text-decoration:none;border-bottom:2px solid var(--tq);padding:6px 0;font-weight:600}
+.ar{font-family:Amiri,serif;direction:rtl;font-size:22px;line-height:1.8}
+header .ar{color:#fff;font-size:26px;margin:0 0 6px;text-align:left}
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border-radius:14px;padding:clamp(16px,2.2vw,24px)}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-family:Manrope,sans-serif;font-weight:800;font-size:17px;margin-bottom:8px;padding:0}
+label{font-size:15px}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;background:var(--bg)}
+.seg input{accent-color:var(--lap)}
+.seg4{flex-wrap:wrap}.seg4 label{flex:1 1 40%}
+select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px;width:100%}
+#mun-box[hidden],#usd-box[hidden],label[hidden]{display:none}
+td.cur,th.cur{background:var(--tqs);font-weight:600}
+.seg label:has(input:checked){border-color:var(--lap);background:light-dark(#e8edff,#1b2b6b)}
+.money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.money label{display:flex;flex-direction:column;gap:4px;color:var(--mut)}
+input[type=number],input[type=text]{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--tq);outline-offset:2px}
+.hr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.hr:last-child{border-bottom:0}
+.hr span{flex:1}
+.step{display:flex;align-items:center;gap:4px}
+.step button{width:40px;height:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.step input{width:56px;text-align:center;padding:8px 4px}
+.hr.on span{font-weight:600}
+details.grp{margin:0 0 14px}
+details.grp>summary{cursor:pointer;font-family:Manrope,sans-serif;font-weight:800;font-size:17px;min-height:40px;display:flex;align-items:center}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--lap)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--lap);background:transparent;color:light-dark(var(--lap),#c9d4ff);cursor:pointer}
+.btn.pr{background:var(--lap);color:#fff}
+.mzbar{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 0;margin-bottom:18px}
+.mzbar button{min-height:56px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit}
+.mzbar b{font:800 17px Manrope,sans-serif}
+.mzbar small{font-size:13px;color:var(--mut);line-height:1.2;text-align:center}
+.mzbar button[aria-selected=true]{background:var(--lap);border-color:var(--lap);color:#fff}
+.mzbar button[aria-selected=true] small{color:#dfe6ff}
+.mzbar button.df:not([aria-selected=true]){border-color:var(--sf)}
+@media(max-width:520px){.mzbar{grid-template-columns:repeat(2,minmax(0,1fr))}.mzbar button{min-height:48px}}
+.usd{color:light-dark(#0b6f6f,#7fe0e0);white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.figs div{border-top:3px solid var(--tq);padding-top:8px}
+.figs b{display:block;font:800 clamp(20px,2.6vw,28px)/1.15 Manrope,sans-serif;overflow-wrap:anywhere}
+.figs small{color:var(--mut);font-size:13px}
+@media(max-width:520px){.figs{grid-template-columns:minmax(0,1fr)}}
+.strip{display:flex;height:42px;border-radius:10px;overflow:hidden;margin-bottom:14px;background:var(--line)}
+.strip i{display:block;height:100%}
+.rows{display:grid;gap:12px;margin-bottom:22px}
+.row .t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.row .t b{font-family:Manrope,sans-serif}
+.row .bar{height:12px;border-radius:6px;background:var(--line);margin:5px 0 3px;overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:6px}
+.row .w{font-size:14px;color:var(--mut)}
+.row .s{font-size:13px;color:var(--mut)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:14px;font-weight:600;background:var(--sf);color:#2a1a00}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ex{color:var(--mut);font-size:15px}
+.ex li{margin-bottom:6px}
+.ex b{color:var(--red);font-weight:600}
+ol.how{padding-inline-start:20px}ol.how li{margin-bottom:10px}
+ol.how small{display:block;color:var(--mut)}
+.note{border-inline-start:4px solid var(--sf);background:light-dark(#fff7e3,#2a2410);padding:10px 14px;border-radius:6px;margin:10px 0;font-size:15px}
+.alt{background:var(--tqs)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:f}
+.flow div{background:var(--bg);border-radius:12px;padding:16px;position:relative}
+.flow b{font:800 20px Manrope,sans-serif;display:block;margin-bottom:4px}
+.flow small{color:var(--mut);display:block;margin-top:6px}
+@media(max-width:760px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ayat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.ayat article{border-top:4px solid var(--lap);padding-top:12px}
+.ayat .ar{font-size:21px;margin:0 0 6px}
+.ayat p{margin:0 0 8px}
+.ayat .ref{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.apps article{background:var(--card);border-radius:12px;padding:16px}
+.apps h3{margin-bottom:4px}
+.apps p{margin:0 0 6px;font-size:15px}
+.apps .took{color:light-dark(#0b6f6f,#7fe0e0);font-size:14px}
+footer{background:var(--lap2);color:#dfe6ff;font-size:15px}
+footer p{max-width:80ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 40px}
+ul.books{padding-inline-start:20px}ul.books li{margin-bottom:8px}
+@media(prefers-reduced-motion:no-preference){.row .bar i,.strip i{transition:width .35s}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<svg class="pat" width="100%" height="100%" aria-hidden="true"><defs><pattern id="g" width="96" height="96" patternUnits="userSpaceOnUse"><g fill="none" stroke="#5fe0e0" stroke-width="2"><path d="M48 6l12 30 30 12-30 12-12 30-12-30-30-12 30-12z"/><path d="M48 20l20 8 8 20-8 20-20 8-20-8-8-20 8-20z"/><circle cx="48" cy="48" r="8"/><path d="M0 0l18 18M96 0L78 18M0 96l18-18M96 96L78 78"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>
+<div class="in">
+<p class="ar">يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ</p>
+<h1>Meros taqsimoti</h1>
+<p>Qurʼon, Sunnat va ulamolar ijmoʻi asosida merosni hisoblash dasturi. Toʻrt mazhab boʻyicha hisoblaydi va natijalarni solishtiradi; har bir ulush yonida uning dalili koʻrsatiladi.</p>
+<nav class="scroll"><a href="#hisob">Hisoblash</a><a href="#tartib">Tartib</a><a href="#mazhablar">Mazhablar farqi</a><a href="#ulushlar">Ulushlar jadvali</a><a href="#dalillar">Dalillar</a><a href="#dasturlar">Mavjud dasturlar</a><a href="#manbalar">Manbalar</a></nav>
+</div>
+</header>
+
+<section class="band" id="hisob">
+<div class="in mzbar" id="mzbar" role="tablist" aria-label="Mazhab">
+<button type="button" role="tab" id="mz-hanafi" data-m="hanafi"><b>Hanafiy</b><small></small></button>
+<button type="button" role="tab" id="mz-shafii" data-m="shafii"><b>Shofiʼiy</b><small></small></button>
+<button type="button" role="tab" id="mz-maliki" data-m="maliki"><b>Molikiy</b><small></small></button>
+<button type="button" role="tab" id="mz-hanbali" data-m="hanbali"><b>Hanbaliy</b><small></small></button>
+</div>
+<div class="in tool">
+<form class="panel" id="f" autocomplete="off">
+<div class="presets" id="presets"></div>
+<fieldset><legend>Marhum</legend>
+<div class="seg"><label><input type="radio" name="sex" id="sex-m" value="m" checked> Erkak</label><label><input type="radio" name="sex" id="sex-f" value="f"> Ayol</label></div>
+</fieldset>
+<fieldset><legend>Mol-mulk</legend>
+<div class="money">
+<label>Umumiy meros (tarika)<input type="text" class="mon" id="estate" inputmode="decimal" autocomplete="off"></label>
+<label>Valyuta<input type="text" id="cur" maxlength="8"></label>
+<label>Dafn xarajatlari<input type="text" class="mon" id="funeral" inputmode="decimal" autocomplete="off"></label>
+<label>Qarzlar<input type="text" class="mon" id="debt" inputmode="decimal" autocomplete="off"></label>
+<label>Vasiyat (begonaga)<input type="text" class="mon" id="will" inputmode="decimal" autocomplete="off"></label>
+</div>
+<label class="chk"><input type="checkbox" id="usd-on"><span>Summalarni dollarda ($) ham koʻrsatish</span></label>
+<div class="money" id="usd-box"><label>Kurs: 1 $ = … soʻm<input type="text" class="mon" id="usd-rate" inputmode="decimal" autocomplete="off"></label><p class="ex" id="usd-src" style="margin:0;align-self:end"></p></div>
+</fieldset>
+<div id="heirs"></div>
+<details class="grp" id="d-arh"><summary>Zavil-arhom</summary><p class="ex">Faqat farz egasi va asaba boʻlmaganda meros oladilar.</p><div id="arhs"></div></details>
+<details class="grp" id="d-unc"><summary>Maxsus holat: homila, bedarak yoʻqolgan, xunso</summary>
+<div class="money">
+<label>Holat<select id="unc-type"><option value="none">Yoʻq</option><option value="homila">Homila (tugʻilmagan bola)</option><option value="mafqud">Bedarak yoʻqolgan (mafqud)</option><option value="xunso">Xunso (jinsi noaniq)</option></select></label>
+<label id="l-rel">Marhumga kim boʻladi<select id="unc-rel"><option value="child">Farzandi</option><option value="sonchild">Oʻgʻlining farzandi</option><option value="full">Tugʻishgan birodari</option><option value="pat">Otasi bir birodari</option><option value="mat">Onasi bir birodari</option></select></label>
+<label id="l-key">Bedarak yoʻqolgan kim<select id="unc-key"></select></label>
+</div>
+<p class="ex" id="unc-hint"></p>
+</details>
+<details class="grp" id="d-mun"><summary>Munosaxa yoki birga halok boʻlganlar</summary>
+<label class="chk"><input type="checkbox" id="mun-on"><span>Merosxoʻrlardan biri ham vafot etgan (2-marhum)</span></label>
+<div id="mun-box">
+<div class="seg"><label><input type="radio" name="munm" id="munm-m" value="m" checked> Taqsimotdan oldin vafot etdi</label><label><input type="radio" name="munm" id="munm-g" value="g"> Birga halok boʻldi</label></div>
+<div class="money" style="margin-top:10px">
+<label>2-marhum kim edi<select id="mun-key"></select></label>
+<label>2-marhumning oʻz mol-mulki<input type="text" class="mon" id="mun-estate" inputmode="decimal" autocomplete="off"></label>
+<label id="l-rev">1-marhum 2-marhumga kim boʻladi<select id="mun-rev"></select></label>
+</div>
+<p class="ex">2-marhumning jinsi va tirik merosxoʻrlari (1-marhumni kiritmang):</p>
+<div class="seg"><label><input type="radio" name="bsex" id="bsex-m" value="m" checked> Erkak</label><label><input type="radio" name="bsex" id="bsex-f" value="f"> Ayol</label></div>
+<div id="bheirs"></div>
+</div>
+</details>
+<div class="presets" style="margin:8px 0 0"><button type="button" class="btn" id="reset">Tozalash</button></div>
+</form>
+
+<div id="out" aria-live="polite">
+<h2 id="o-title">Natija</h2>
+<div class="figs" id="figs"></div>
+<div class="rows" id="rows"></div>
+<div id="tbl"></div>
+<div id="excl"></div>
+<div id="notes"></div>
+<div id="cmp"></div>
+<h3>Hisob yoʻli</h3>
+<ol class="how" id="how"></ol>
+<button type="button" class="btn pr" id="copy">Natijani nusxalash</button> <span id="cmsg" class="ex"></span>
+</div>
+</div></section>
+
+<section class="band alt" id="tartib"><div class="in">
+<h2>Merosdan oldin toʻrt haq</h2>
+<p style="max-width:68ch">Marhumning molidan ketma-ket toʻrt haq ado etiladi. Meros faqat oxirgi bosqichda boʻlinadi — «...qilingan vasiyat yoki qarzdan keyin» (Niso, 11–12).</p>
+<div class="flow">
+<div><b>1. Tajhiz</b>Kafan, dafn xarajatlari — isrofsiz, oʻrtacha miqdorda.<small>Ijmoʻ; as-Sirojiyya, kirish</small></div>
+<div><b>2. Qarzlar</b>Odamlar oldidagi barcha qarzlar toʻliq toʻlanadi.<small>Niso 11–12; Termiziy 2094 (Ali r.a.)</small></div>
+<div><b>3. Vasiyat</b>Merosxoʻr boʻlmagan kishiga, qolgan molning 1/3 qismidan oshmasdan.<small>Buxoriy 2742, Muslim 1628; Abu Dovud 2870</small></div>
+<div><b>4. Meros</b>Qolgani Qurʼon, Sunnat va ijmoʻ belgilagan ulushlarda boʻlinadi.<small>Niso 11, 12, 176</small></div>
+</div>
+<p class="ex" style="margin-top:16px">Merosdan toʻsiq (monelar): qotil oʻzi oʻldirgan kishidan meros olmaydi (Termiziy 2109, Ibn Moja 2645); musulmon kofirdan, kofir musulmondan meros olmaydi (Buxoriy 6764, Muslim 1614). Bunday kishilarni hisobga kiritmang.</p>
+</div></section>
+
+<section class="band" id="ulushlar"><div class="in">
+<h2>Farz ulushlar va ularning egalari</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Merosxoʻr</th><th>Ulush</th><th>Shart</th><th>Dalil</th></tr></thead><tbody id="ref"></tbody></table></div>
+<h3 style="margin-top:28px">Asabalar tartibi (qoldiqni oluvchilar)</h3>
+<p class="ex" style="max-width:70ch">«Farz ulushlarni egalariga bering, qolgani eng yaqin erkak kishiga» (Buxoriy 6732, Muslim 1615). Yuqoridagisi bor boʻlsa, pastdagisi mahrum boʻladi:</p>
+<ol class="how" id="asabalist"></ol>
+</div></section>
+
+<section class="band" id="mazhablar"><div class="in">
+<h2>Toʻrt mazhab qayerda farq qiladi</h2>
+<p style="max-width:70ch">Farz ulushlar va asosiy qoidalarda toʻrt mazhab ittifoq. Farq ijtihodiy masalalarda — quyidagilarning barchasi dasturda hisoblanadi:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Masala</th><th>Hanafiy</th><th>Shofiʼiy</th><th>Molikiy</th><th>Hanbaliy</th></tr></thead><tbody id="mzt"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="dalillar"><div class="in">
+<h2>Dalillar: oyat va hadislar</h2>
+<div class="ayat">
+<article><p class="ar">يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ</p><p>Alloh sizlarga farzandlaringiz haqida buyuradi: oʻgʻilga ikki qizning ulushi. Qizlar ikkitadan koʻp boʻlsa — 2/3, bitta boʻlsa — 1/2. Ota-onaning har biriga, farzand boʻlsa — 1/6; farzand boʻlmay, ota-ona merosxoʻr boʻlsa — onaga 1/3; aka-ukalar boʻlsa — onaga 1/6. Bu vasiyat yoki qarzdan keyin.</p><p class="ref">Niso surasi, 11-oyat (maʼno tarjimasi)</p></article>
+<article><p class="ar">وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ</p><p>Xotinlaringiz qoldirgan narsaning yarmi sizga, agar ularning farzandi boʻlmasa; farzandi boʻlsa — 1/4. Ularga (xotinlarga) siz qoldirganning 1/4 qismi, farzandingiz boʻlsa — 1/8. Kalola (ota va farzandsiz) kishining onasi bir birodari bitta boʻlsa — 1/6, koʻp boʻlsa — 1/3 da sherik.</p><p class="ref">Niso surasi, 12-oyat (maʼno tarjimasi)</p></article>
+<article><p class="ar">يَسْتَفْتُونَكَ قُلِ اللَّهُ يُفْتِيكُمْ فِي الْكَلَالَةِ</p><p>Kalola haqida: farzandsiz kishining bitta opa-singili boʻlsa — 1/2; ikkita boʻlsa — 2/3; aka-uka va opa-singillar boʻlsa — erkakka ikki ayol ulushi.</p><p class="ref">Niso surasi, 176-oyat (maʼno tarjimasi)</p></article>
+<article><p class="ar">أَلْحِقُوا الْفَرَائِضَ بِأَهْلِهَا فَمَا بَقِيَ فَهُوَ لِأَوْلَى رَجُلٍ ذَكَرٍ</p><p>Farz ulushlarni egalariga bering, qolgani eng yaqin erkak kishiga. Asaba tizimining asosi.</p><p class="ref">Buxoriy 6732, Muslim 1615 (Ibn Abbos r.a.)</p></article>
+<article><p>Ibn Masʼud r.a. qiz, oʻgʻilning qizi va opa-singil masalasida: qizga 1/2, oʻgʻilning qiziga 2/3 ni toʻldirish uchun 1/6, qolgani opa-singilga — «Nabiy ﷺ shunday hukm qilganlar».</p><p class="ref">Buxoriy 6736</p></article>
+<article><p>Abu Bakr r.a. buviga meros haqida soʻraganda Mugʻira ibn Shuʼba va Muhammad ibn Maslama Nabiy ﷺ buviga 1/6 berganlariga guvohlik berdilar.</p><p class="ref">Abu Dovud 2894, Termiziy 2100, Ibn Moja 2724</p></article>
+<article><p>Saʼd ibn Abu Vaqqos r.a.ga: «Uchdan bir, uchdan bir ham koʻp» — vasiyat 1/3 dan oshmaydi. «Merosxoʻrga vasiyat yoʻq».</p><p class="ref">Buxoriy 2742, Muslim 1628; Abu Dovud 2870, Termiziy 2120</p></article>
+<article><p>Avl: Umar r.a. davrida ulushlar yigʻindisi molga sigʻmay qolganda sahobalar maslahati bilan barcha ulushlar mutanosib kamaytirildi va bunga ijmoʻ boʻldi. Umariyatayn — er/xotin, ota va ona masalasida onaga qoldiqning 1/3 qismi.</p><p class="ref">Bayhaqiy, as-Sunan al-kubro; Ibn Qudoma, al-Mugʻniy</p></article>
+</div>
+</div></section>
+
+<section class="band" id="dasturlar" style="background:var(--card)"><div class="in">
+<h2>Dunyoda mavjud dasturlar va ulardan olingan andozalar</h2>
+<p style="max-width:70ch">Bunday dasturlar mavjud, ammo oʻzbek tilida va har bir ulush dalili bilan koʻrsatadigan veb-dastur topilmadi. Yaqinlari:</p>
+<div class="apps" id="apps"></div>
+</div></section>
+
+<section class="band alt" id="manbalar"><div class="in cols">
+<div><h2>Manbalar</h2>
+<ul class="books">
+<li><b>Qurʼoni Karim</b> — Niso surasi 11, 12, 176-oyatlar; Anfol 75.</li>
+<li><b>Sahih al-Buxoriy</b>, Faroiz kitobi (6732, 6736, 6764), Vasiyatlar kitobi (2742).</li>
+<li><b>Sahih Muslim</b> 1614, 1615, 1628.</li>
+<li><b>Sunan</b>: Abu Dovud 2870, 2894; Termiziy 2094, 2100, 2109, 2120; Ibn Moja 2645, 2724.</li>
+<li><b>Sirojiddin as-Sajovandiy</b> — «as-Sirojiyya» (al-Faroiz as-Sirojiyya), Movarounnahr hanafiy faroiz ilmining asosiy matni; Sayyid Sharif Jurjoniy sharhi.</li>
+<li><b>Ibn Obidin</b> — «Radd al-muhtor», Faroiz kitobi (mutaaxxir hanafiy fatvolari, turmush oʻrtogʻiga radd).</li>
+<li><b>Ibn Qudoma</b> — «al-Mugʻniy», Faroiz kitobi (mazhablar ixtilofi).</li>
+<li><b>Shofiʼiy:</b> an-Navaviy — «Minhoj at-tolibin», «Ravzat at-tolibin»; ar-Rahbiyya matni va sharhlari.</li>
+<li><b>Molikiy:</b> Xalil — «al-Muxtasar»; ad-Dardir — «ash-Sharh al-kabir» (Dasuqiy hoshiyasi bilan).</li>
+<li><b>Hanbaliy:</b> Ibn Qudoma — «al-Mugʻniy»; al-Buhutiy — «Kashshof al-qinoʻ».</li>
+<li><b>al-Mavsuʼa al-fiqhiyya al-Kuvaytiyya</b>, «Irs», «Haml», «Mafqud», «Xunso» moddalari.</li>
+</ul></div>
+<div><h2>Muhim eslatma</h2>
+<div class="note">Bu dastur — taʼlim va dastlabki hisob uchun. Haqiqiy taqsimotdan oldin natijani malakali mufti yoki imom-xatib bilan tekshiring. Oʻzbekiston Respublikasi Fuqarolik kodeksi boʻyicha qonuniy meros tartibi shariat tartibidan farq qiladi; shariat boʻyicha boʻlish merosxoʻrlarning oʻzaro roziligi va notarial kelishuv orqali amalga oshiriladi.</div>
+<p class="ex">2-versiyada soddalashtirilgan joylar: zavil-arhom har guruh bitta vosita orqali deb olinadi; bir vaqtda faqat bitta maxsus holat (homila, mafqud yoki xunso) va bitta 2-marhum hisoblanadi; nevaraning pastki avlodlari, katta bobo-buvilar kiritilmagan. Murakkab holatlarda albatta mutaxassisga murojaat qiling.</p>
+</div>
+</div></section>
+
+<footer class="band"><div class="in"><p>Meros taqsimoti, 2-versiya. Toʻrt mazhab, homila, mafqud, xunso, zavil-arhom, munosaxa va birga halok boʻlganlar. Kiritilgan maʼlumotlar faqat sizning brauzeringizda saqlanadi.</p></div></footer>
